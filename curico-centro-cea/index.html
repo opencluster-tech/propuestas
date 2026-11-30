@@ -1876,13 +1876,25 @@ body .op-aviso{background:#fff !important;border:1px solid #CFE6F7 !important;bo
 </style>
 <style>
 .g2,.q1,.op-plegar,.volver{display:none !important}
-.vitrina{margin:26px 0}.vitrina-rot{font-size:13px}
-.vitrina-fila{flex-direction:column;align-items:stretch;gap:12px;padding:0}
-.vitrina-foto{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;box-shadow:0 10px 28px -14px rgba(0,26,96,.55)}
-.vitrina-foto::before{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(0,26,96,.55);border:2px solid #fff}
-.vitrina-foto::after{border-left-width:22px;border-top-width:14px;border-bottom-width:14px}
-.vitrina-t{font-size:15px;font-weight:600;color:#001A60;text-align:center}
 .op-foto-fila img{object-fit:cover}
+/* 30-nov (2.ª vuelta, Rayen): el video en un costado y al lado la tarjeta de Proximity (textos de salas-general) */
+.cur-prox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:center;margin:28px 0;padding:22px;border:1px solid #CFE6F7;border-radius:16px;background:#F7FBFF}
+.cur-prox .vitrina{margin:0}.cur-prox .vitrina-rot{display:none}
+.cur-prox .vitrina-fila{flex-direction:column;align-items:stretch;gap:10px;padding:0}
+.cur-prox .vitrina-foto{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;box-shadow:0 10px 26px -14px rgba(0,26,96,.55)}
+.cur-prox .vitrina-foto::before{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(0,26,96,.55);border:2px solid #fff}
+.cur-prox .vitrina-foto::after{border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
+.cur-prox .vitrina-t{font-size:12.5px;color:#4B5563;text-align:center}
+.cur-prox-rot{font-family:Montserrat,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#08ACF2;margin-bottom:6px}
+.cur-prox h3{font-family:Montserrat,sans-serif;font-size:20px;line-height:1.25;font-weight:800;color:#001A60;margin:0 0 10px}
+.cur-prox h3 em{font-style:normal;color:#08ACF2}
+.cur-prox p{font-size:13px;line-height:1.6;color:#374151;margin:0 0 12px}
+.cur-prox ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}
+.cur-prox li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:#1F2937}
+.cur-prox li span{flex:0 0 22px;height:22px;border-radius:50%;background:#001A60;color:#fff;font:800 11px/22px Montserrat,sans-serif;text-align:center}
+.cur-prox .cur-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cur-prox .cur-chips b{font-size:11px;font-weight:700;color:#001A60;background:#E6F3FC;border-radius:999px;padding:4px 10px}
+@media(max-width:760px){.cur-prox{grid-template-columns:1fr;padding:16px}}
 </style>
 <style>
 /* filtro de videos, de salas-general */
@@ -2187,8 +2199,8 @@ body:has(#mnuVelo:not([hidden])) #verPill{display:none !important}
   </div>
 </div>
 
-<script src="SensorialBodega.js?v=1796052862342"></script>
-<script src="SensorialSalas.js?v=1796052862342"></script>
+<script src="SensorialBodega.js?v=1796053015572"></script>
+<script src="SensorialSalas.js?v=1796053015572"></script>
 <script>
 (function(){
   var P = window.SENSORIAL_BODEGA || [], CATS = window.SENSORIAL_CATS || [];
@@ -3231,7 +3243,7 @@ body .pg .portada img.logo{height:112px;margin-bottom:14px}
 <script src="../comun/visor-fotos.js"></script>
 <script>(function(){function ord(){[].forEach.call(document.querySelectorAll('details.op'),function(d){var c=d.querySelector(':scope>.op-cuerpo');if(!c)return;var t=c.querySelector(':scope>.op-txt'),lo=c.querySelector(':scope>.op-lo'),b=d.querySelector(':scope>.appb');if(t&&lo&&t.nextElementSibling!==lo)t.after(lo);if(lo&&b)lo.after(b);});}ord();document.addEventListener('DOMContentLoaded',ord);window.addEventListener('load',ord);})();</script>
 <!--VERSION-INI · lo pone app_luminea.js-->
-<div id="verPill" class="ver-pill">Versión del 30 de noviembre a las 12:34</div>
+<div id="verPill" class="ver-pill">Versión del 30 de noviembre a las 12:36</div>
 <div id="verAviso" class="ver-aviso" hidden><span><b>Hay una nueva versión de esta propuesta.</b> Actualicen la página para ver los últimos cambios.</span><button type="button" onclick="location.reload()">Actualizar página</button></div>
 <style>
 .ver-pill{position:fixed;top:12px;right:12px;z-index:9990;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;color:#001A60;background:rgba(255,255,255,.92);border:1px solid #CFE3F6;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px -10px rgba(0,26,96,.5)}
@@ -3242,7 +3254,7 @@ body .pg .portada img.logo{height:112px;margin-bottom:14px}
 @media print{.ver-pill,.ver-aviso{display:none !important}}
 </style>
 <script>
-(function(){ var V = '1796052862342';
+(function(){ var V = '1796053015572';
   function revisa(){ fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(h){
     var m = h.match(/var V = '(\d+)'/); if (m && m[1] !== V) document.getElementById('verAviso').hidden = false; }).catch(function(){}); }
   setInterval(revisa, 60000); document.addEventListener('visibilitychange', function(){ if (!document.hidden) revisa(); });
@@ -3250,6 +3262,7 @@ body .pg .portada img.logo{height:112px;margin-bottom:14px}
 </script>
 <!--VERSION-FIN-->
 <script>(function(){function ab(){var d=document.querySelector("details.op");if(d&&!d.open)d.open=true;}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ab);else ab();window.addEventListener("load",ab);})();</script>
+<script>(function(){var H="<div class=\"cur-prox-rot\">Lo más destacado</div><h3>SHX Proximity: <em>los objetos reales encienden la sala</em></h3><p>Una pequeña plataforma que convierte <b>objetos reales</b> en el comienzo de una experiencia multisensorial. A una fotografía, un peluche, una prenda de ropa, un alimento, una miniatura o cualquier objeto significativo se le pone una tarjeta o un adhesivo, y basta con <b>apoyarlo en la plataforma</b> para que <b>la sala completa se convierta en el ambiente de ese objeto</b>: luz, sonido, imagen, vibración y otros efectos.</p><ol><li><span>1</span>En el programa del Sistema SHX, cada tarjeta o adhesivo se vincula a un objeto y a una escena.</li><li><span>2</span>La persona apoya o acerca el objeto a la plataforma (a 1 o 2 cm).</li><li><span>3</span>La sala lo reconoce y cambia sola: nadie tiene que tocar un control.</li></ol><p>A quien no lee ni habla le permite elegir con un objeto real. Trae 18 tarjetas y 18 adhesivos que se regraban sin límite.</p><div class=\"cur-chips\"><b>Atención</b><b>Interacción</b><b>Asociación</b><b>Memoria</b><b>Causa y efecto</b><b>Lenguaje</b></div>";function arma(){[].forEach.call(document.querySelectorAll(".vitrina"),function(v){if(v.parentNode.classList.contains("cur-prox"))return;var c=document.createElement("div");c.className="cur-prox";v.parentNode.insertBefore(c,v);c.appendChild(v);var t=document.createElement("div");t.innerHTML=H;c.appendChild(t);});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arma);else arma();window.addEventListener("load",arma);setTimeout(arma,800);})();</script>
 <script>
 /* filtro de videos, de salas-general */
 (function(){
