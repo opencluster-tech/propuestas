@@ -1927,6 +1927,49 @@ body .g2{max-width:none}
 .pg .sg-docs{display:none !important}
 </style>
 <style>
+/* bueras_tarjetas.js: tarjetas destacadas, estilos de Curicó */
+.cur-prox{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:center;margin:28px 0;padding:22px;border:1px solid #CFE6F7;border-radius:16px;background:#F7FBFF}
+.cur-prox .vitrina{margin:0}.cur-prox .vitrina-rot{display:none}
+.cur-prox .vitrina-fila{flex-direction:column;align-items:stretch;gap:10px;padding:0}
+.cur-prox .vitrina-foto{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;box-shadow:0 10px 26px -14px rgba(0,26,96,.55)}
+.cur-prox .vitrina-foto::before{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(0,26,96,.55);border:2px solid #fff}
+.cur-prox .vitrina-foto::after{border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
+.cur-prox .vitrina-t{font-size:12.5px;color:#4B5563;text-align:center}
+.cur-prox-rot{font-family:Montserrat,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#08ACF2;margin-bottom:6px}
+.cur-prox h3{font-family:Montserrat,sans-serif;font-size:20px;line-height:1.25;font-weight:800;color:#001A60;margin:0 0 10px}
+.cur-prox h3 em{font-style:normal;color:#08ACF2}
+.cur-prox p{font-size:13px;line-height:1.6;color:#374151;margin:0 0 12px}
+.cur-prox ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}
+.cur-prox li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:#1F2937}
+.cur-prox li span{flex:0 0 22px;height:22px;border-radius:50%;background:#001A60;color:#fff;font:800 11px/22px Montserrat,sans-serif;text-align:center}
+.cur-prox .cur-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cur-prox .cur-chips b{font-size:11px;font-weight:700;color:#001A60;background:#E6F3FC;border-radius:999px;padding:4px 10px}
+@media(max-width:760px){.cur-prox{grid-template-columns:1fr;padding:16px}}
+/* 30-nov: tarjeta del Puff, en espejo a la de Proximity (texto a la izquierda, foto a la derecha) */
+.cur-puff{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px;align-items:center;margin:28px 0;padding:22px;border:1px solid #CFE6F7;border-radius:16px;background:#F7FBFF}
+.cur-puff .cur-prox-rot{font-family:Montserrat,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#08ACF2;margin-bottom:6px}
+.cur-puff h3{font-family:Montserrat,sans-serif;font-size:20px;line-height:1.25;font-weight:800;color:#001A60;margin:0 0 10px;text-wrap:balance}
+.cur-puff h3 em{font-style:normal;color:#08ACF2}
+.cur-puff p{font-size:13px;line-height:1.6;color:#374151;margin:0 0 12px}
+.cur-flujo{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:4px 0 14px}
+.cur-flujo span{font:700 10.5px/1.2 Montserrat,sans-serif;color:#001A60;background:#fff;border:1px solid #CFE6F7;border-radius:10px;padding:7px 9px;white-space:nowrap}
+@media(max-width:760px){.cur-flujo{flex-wrap:wrap}}
+.cur-flujo span.fin{background:#001A60;color:#fff;border-color:#001A60}
+.cur-flujo i{width:18px;height:2px;background:#08ACF2;position:relative;flex:0 0 18px}
+.cur-flujo i::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid #08ACF2;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.cur-datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.cur-datos div{background:#fff;border:1px solid #E2EEF8;border-radius:12px;padding:10px 12px}
+.cur-datos b{display:block;font:800 16px/1.15 Montserrat,sans-serif;color:#001A60;font-variant-numeric:tabular-nums}
+.cur-datos small{display:block;font-size:11px;line-height:1.35;color:#6B7280;margin-top:3px}
+.cur-puff .cur-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cur-puff .cur-chips b{font-size:11px;font-weight:700;color:#001A60;background:#E6F3FC;border-radius:999px;padding:4px 10px}
+.cur-puff figure{margin:0;background:#fff;border-radius:14px;padding:14px;box-shadow:0 10px 26px -16px rgba(0,26,96,.45)}
+.cur-puff figure img{display:block;width:100%;max-width:100%;height:auto;border-radius:8px}
+.cur-puff figcaption{font-size:11.5px;color:#6B7280;text-align:center;margin-top:8px}
+.cur-sello{font-size:11.5px !important;color:#4B5563 !important;border-top:1px solid #E2EEF8;padding-top:10px;margin-top:12px !important}
+@media(max-width:760px){.cur-puff{grid-template-columns:1fr;padding:16px}.cur-puff figure{order:-1}.cur-datos{grid-template-columns:1fr 1fr 1fr}.cur-datos b{font-size:14px}}
+</style>
+<style>
 /* filtro de videos, de salas-general */
 .vf{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
 .vf button{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--navy);background:#fff;
@@ -2346,8 +2389,8 @@ a.lum-sello:hover,a.lum-sello:focus-visible{background:rgba(0,26,96,.95);border-
   </div>
 </div>
 
-<script src="SensorialBodega.js?v=1796072874995"></script>
-<script src="SensorialSalas.js?v=1796072874995"></script>
+<script src="SensorialBodega.js?v=1796080893338"></script>
+<script src="SensorialSalas.js?v=1796080893338"></script>
 <script>
 (function(){
   var P = window.SENSORIAL_BODEGA || [], CATS = window.SENSORIAL_CATS || [];
@@ -3423,7 +3466,7 @@ body .pg .portada img.logo{height:112px;margin-bottom:14px}
 <script src="../comun/visor-fotos.js"></script>
 <script>(function(){function ord(){[].forEach.call(document.querySelectorAll('details.op'),function(d){var c=d.querySelector(':scope>.op-cuerpo');if(!c)return;var t=c.querySelector(':scope>.op-txt'),lo=c.querySelector(':scope>.op-lo'),b=d.querySelector(':scope>.appb');if(t&&lo&&t.nextElementSibling!==lo)t.after(lo);if(lo&&b)lo.after(b);});}ord();document.addEventListener('DOMContentLoaded',ord);window.addEventListener('load',ord);})();</script>
 <!--VERSION-INI · lo pone app_luminea.js-->
-<div id="verPill" class="ver-pill">Versión del 30 de noviembre a las 18:07</div>
+<div id="verPill" class="ver-pill">Versión del 30 de noviembre a las 20:21</div>
 <div id="verAviso" class="ver-aviso" hidden><span><b>Hay una nueva versión de esta propuesta.</b> Actualicen la página para ver los últimos cambios.</span><button type="button" onclick="location.reload()">Actualizar página</button></div>
 <style>
 .ver-pill{position:fixed;top:12px;right:12px;z-index:9990;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;color:#001A60;background:rgba(255,255,255,.92);border:1px solid #CFE3F6;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px -10px rgba(0,26,96,.5)}
@@ -3434,13 +3477,14 @@ body .pg .portada img.logo{height:112px;margin-bottom:14px}
 @media print{.ver-pill,.ver-aviso{display:none !important}}
 </style>
 <script>
-(function(){ var V = '1796072874995';
+(function(){ var V = '1796080893338';
   function revisa(){ fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(h){
     var m = h.match(/var V = '(\d+)'/); if (m && m[1] !== V) document.getElementById('verAviso').hidden = false; }).catch(function(){}); }
   setInterval(revisa, 60000); document.addEventListener('visibilitychange', function(){ if (!document.hidden) revisa(); });
 })();
 </script>
 <!--VERSION-FIN-->
+<script>(function(){var HS="<div class=\"cur-prox-rot\">Lo más destacado</div><h3>Sistema SHX Compact: <em>toda la sala responde a una sola acción</em></h3><p>El corazón de la sala. Controla y sincroniza desde una sola plataforma la <b>iluminación, la proyección, el sonido, la vibración</b> y los efectos de cada elemento. <b>Con una sola acción del estudiante, toda la sala responde a la vez</b>, y el equipo crea escenas propias para cada estudiante, con sus imágenes, pictogramas, videos y sonidos.</p><div class=\"cur-datos\"><div><b>+200</b><small>Escenas preconfiguradas</small></div><div><b>+600</b><small>Ejercicios digitales</small></div><div><b>Vitalicia</b><small>Licencia del software, con actualizaciones</small></div></div><p>Cada estudiante maneja la sala como puede: con la tableta, con pulsadores, con la mirada, con la voz o con objetos. Incluye su mueble, donde quedan guardados y ordenados los equipos.</p><div class=\"cur-chips\"><b>Causa y efecto</b><b>Atención</b><b>Regulación emocional</b><b>Comunicación</b><b>Funciones cognitivas</b></div>",HP="<div><div class=\"cur-prox-rot\">Lo más destacado</div><h3>Puff transformable vibroacústico: <em>la música se siente en el cuerpo</em></h3><p>Un asiento que se moldea a la postura de cada persona, sentada o tendida, con un <b>módulo de vibración integrado</b>. Convierte el sonido de cada escena en vibración, y la persona <b>siente la música en todo el cuerpo</b>, en la postura que le resulte más cómoda.</p><div class=\"cur-flujo\" aria-label=\"Cómo llega la música al cuerpo\"><span>Música de la escena</span><i></i><span>Sistema SHX Compact</span><i></i><span class=\"fin\">Vibración en el puff</span></div><div class=\"cur-datos\"><div><b>140 × 180 cm</b><small>Medidas del puff</small></div><div><b>50 W</b><small>Vibración continua (hasta 100 W)</small></div><div><b>12 colores</b><small>A elección</small></div></div><div class=\"cur-chips\"><b>Relajación</b><b>Conciencia corporal</b><b>Regulación emocional</b><b>Musicoterapia</b><b>Espasticidad y bajo tono</b></div><p class=\"cur-sello\">Tela que no deja pasar orina ni sangre, ensayada en laboratorio, y espuma certificada para artículos de bebé.</p></div><figure><img src=\"SalasMultisensoriales_Recortadas/puff-transformable-vibroacustico-2.jpg\" alt=\"Niña tendida sobre el Puff transformable vibroacústico amarillo\" loading=\"lazy\"><figcaption>Se conecta directo a la salida de vibración del Sistema SHX Compact, con un cable de 15 m.</figcaption></figure>";function arma(){var d=document.getElementById("opcion-A");if(!d||d.querySelector(".cur-prox"))return;var v=d.querySelector(".vitrina");if(!v)return;var c=document.createElement("div");c.className="cur-prox";v.parentNode.insertBefore(c,v);c.appendChild(v);var t=document.createElement("div");t.innerHTML=HS;c.appendChild(t);var p=document.createElement("div");p.className="cur-puff";p.innerHTML=HP;c.parentNode.insertBefore(p,c.nextSibling);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arma);else arma();window.addEventListener("load",arma);setTimeout(arma,800);document.addEventListener("toggle",function(){setTimeout(arma,0)},true);})();</script>
 <script>
 /* filtro de videos, de salas-general */
 (function(){
