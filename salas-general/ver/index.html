@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video · OpenCluster Tech</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../isotipo-oct.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Página para ver un video desde las propuestas en PDF, con un botón grande para volver al documento.
+   Uso: ?v=<id de YouTube>  ·  ?f=fenton (video propio). Sin datos de clientes. */
+:root{--navy:#001A60;--navy2:#0B2A7E;--sky:#08ACF2;--sky2:#7FDBFF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000814;color:#fff;font-family:Manrope,system-ui,sans-serif}
+.barra{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:linear-gradient(120deg,var(--navy),var(--navy2));box-shadow:0 2px 14px rgba(0,0,0,.4)}
+.volver{display:inline-flex;align-items:center;gap:12px;border:0;cursor:pointer;background:var(--sky);color:#fff;font:800 18px Montserrat,sans-serif;padding:12px 22px 12px 14px;border-radius:999px;box-shadow:0 0 0 5px rgba(8,172,242,.25)}
+.volver:hover{background:#0797d6}
+.volver svg{width:30px;height:30px;flex:none}
+.logo{height:34px;width:auto}
+.aviso{display:none;margin:0;padding:10px 16px;background:#0B2A7E;color:var(--sky2);font:600 15px Manrope,sans-serif;text-align:center}
+.zona{display:flex;align-items:center;justify-content:center;padding:16px;min-height:calc(100% - 70px)}
+.yt{width:min(100%,1100px);aspect-ratio:16/9;border:0;border-radius:10px;background:#000}
+video{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;background:#000}
+.error{font:600 16px Manrope,sans-serif;color:var(--sky2);text-align:center}
+@media (max-width:560px){.volver{font-size:16px;padding:10px 18px 10px 12px}.volver svg{width:26px;height:26px}.logo{height:26px}}
+</style>
+</head>
+<body>
+<div class="barra">
+  <button class="volver" type="button" id="volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Volver al documento</button>
+  <img class="logo" src="../oct-logo-blanco.png" alt="OpenCluster Tech">
+</div>
+<p class="aviso" id="aviso">El documento sigue abierto en la otra pestaña del navegador, arriba.</p>
+<div class="zona" id="zona"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), zona = document.getElementById('zona');
+  var PROPIOS = { fenton: '../videos/cesfam-thomas-fenton.mp4' };
+  var v = q.get('v'), f = q.get('f');
+  if (v && /^[A-Za-z0-9_-]{6,20}$/.test(v)) {
+    var i = document.createElement('iframe');
+    i.className = 'yt';
+    i.src = 'https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&rel=0&modestbranding=1';
+    i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    i.allowFullscreen = true;
+    i.title = 'Video';
+    zona.appendChild(i);
+  } else if (f && PROPIOS[f]) {
+    var el = document.createElement('video');
+    el.src = PROPIOS[f]; el.controls = true; el.autoplay = true; el.playsInline = true;
+    zona.appendChild(el);
+  } else {
+    zona.innerHTML = '<p class="error">No encontramos este video.</p>';
+  }
+  document.getElementById('volver').addEventListener('click', function () {
+    var antes = location.href;
+    if (history.length > 1) { history.back(); }
+    else { try { window.close(); } catch (e) {} }
+    /* si el video se abrió en otra pestaña y no se puede volver ni cerrar, se avisa dónde quedó el documento */
+    setTimeout(function () { if (location.href === antes) document.getElementById('aviso').style.display = 'block'; }, 600);
+  });
+})();
+</script>
+</body>
+</html>
