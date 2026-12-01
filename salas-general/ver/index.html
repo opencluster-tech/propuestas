@@ -18,6 +18,9 @@ html,body{margin:0;height:100%;background:#000814;color:#fff;font-family:Manrope
 .volver{display:inline-flex;align-items:center;gap:12px;border:0;cursor:pointer;background:var(--sky);color:#fff;font:800 18px Montserrat,sans-serif;padding:12px 22px 12px 14px;border-radius:999px;box-shadow:0 0 0 5px rgba(8,172,242,.25)}
 .volver:hover{background:#0797d6}
 .volver svg{width:30px;height:30px;flex:none}
+.vt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.vt small{font:700 14px Manrope,sans-serif;color:#E6F7FF}
+.vt small:empty{display:none}
 .logo{height:34px;width:auto}
 .aviso{display:none;margin:0;padding:10px 16px;background:#0B2A7E;color:var(--sky2);font:600 15px Manrope,sans-serif;text-align:center}
 .zona{display:flex;align-items:center;justify-content:center;padding:16px;min-height:calc(100% - 70px)}
@@ -29,7 +32,7 @@ video{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;backgroun
 </head>
 <body>
 <div class="barra">
-  <button class="volver" type="button" id="volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Volver al documento</button>
+  <button class="volver" type="button" id="volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg><span class="vt">Volver al documento<small id="hoja"></small></span></button>
   <img class="logo" src="../oct-logo-blanco.png" alt="OpenCluster Tech">
 </div>
 <p class="aviso" id="aviso">El documento sigue abierto en la otra pestaña del navegador, arriba.</p>
@@ -38,7 +41,12 @@ video{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;backgroun
 (function () {
   var q = new URLSearchParams(location.search), zona = document.getElementById('zona');
   var PROPIOS = { fenton: '../videos/cesfam-thomas-fenton.mp4' };
-  var v = q.get('v'), f = q.get('f');
+  var v = q.get('v'), f = q.get('f'), h = q.get('h');
+  /* ?h=N: hoja del PDF desde donde se abrió el video (el visor vuelve a abrir el PDF en la hoja 1) */
+  if (h && /^\d{1,3}$/.test(h)) {
+    document.getElementById('hoja').textContent = 'a la hoja ' + h;
+    document.getElementById('aviso').textContent = 'El documento sigue abierto en la otra pestaña del navegador. Este video está en la hoja ' + h + '.';
+  }
   if (v && /^[A-Za-z0-9_-]{6,20}$/.test(v)) {
     var i = document.createElement('iframe');
     i.className = 'yt';
