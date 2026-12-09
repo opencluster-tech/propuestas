@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todos nuestros productos · OpenCluster Tech</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../salas-general/isotipo-oct.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001A60;--sky:#08ACF2;--sky2:#0A8FCC;--texto:#1F2937;--suave:#4B5563}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#EEF1F5;font-family:'Manrope',system-ui,sans-serif;color:var(--texto);font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+.hoja{max-width:1100px;margin:0 auto;background:#fff;box-shadow:0 2px 18px rgba(0,26,96,.10);min-height:100vh}
+.filo{height:6px;background:linear-gradient(90deg,var(--navy),var(--sky))}
+
+/* Encabezado */
+.cab{position:relative;overflow:hidden;padding:34px 22px 30px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#001A60 0%,#02358F 60%,#0A6FC2 100%)}
+.cab::before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,193,255,.22) 0%,rgba(47,193,255,0) 70%);pointer-events:none}
+.cab::after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,193,255,.14) 0%,rgba(47,193,255,0) 70%);pointer-events:none}
+.cab>*{position:relative;z-index:1}
+.cab .logo{height:84px;width:auto;display:block;margin:0 auto 14px}
+.cab .rot{font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8FDDFF;margin-bottom:6px}
+.cab h1{font-family:'Montserrat',sans-serif;font-size:27px;font-weight:800;line-height:1.2;margin:0 0 14px}
+.cab h1 em{font-style:normal;color:#8FDDFF}
+.cab p{max-width:720px;margin:0 auto;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.92);text-wrap:pretty}
+
+/* Saltos a cada grupo */
+.ir{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid #E5E9F0;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ir-in{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ir-in::-webkit-scrollbar{display:none}
+.pd-ir{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#F4F8FF;border:1px solid #DCE6FA;
+  color:#001A60;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s}
+.pd-ir i{font-style:normal;font-weight:600;font-size:10.5px;color:#0A8FCC}
+.pd-ir:hover,.pd-ir:focus-visible{background:#08ACF2;border-color:#08ACF2;color:#fff;outline:none}
+.pd-ir:hover i,.pd-ir:focus-visible i{color:#fff}
+
+/* Grupos y tarjetas */
+.cuerpo{padding:8px 22px 30px}
+.lead{margin:18px 0 0;font-size:13.5px;line-height:1.65;color:#334155}
+.cat-gr{margin:30px 0 0;scroll-margin-top:64px}
+.cat-gr-c{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #E5E9F0}
+.cat-gr-c h2{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;color:#001A60;margin:0}
+.cat-gr-c h2 small{font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;color:#0A8FCC;margin-left:6px}
+.cat-gr-c span{font-size:13px;color:var(--suave);flex-basis:100%}
+.cat-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat-c{display:flex;flex-direction:column;padding:0;border:1px solid #DCE6FA;border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;
+  transition:border-color .15s,transform .15s,box-shadow .15s}
+.cat-c:hover,.cat-c:focus-visible{border-color:#08ACF2;transform:translateY(-2px);box-shadow:0 12px 24px -18px rgba(0,26,96,.6);outline:none}
+.cc-f{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;background:#F4F8FF}
+.cc-f img{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+.cc-tx{display:flex;flex-direction:column;flex:1;padding:9px 11px 11px;gap:4px}
+.cc-n{font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:800;line-height:1.3;color:#001A60}
+.cc-d{font-size:11.5px;line-height:1.45;color:var(--suave);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:auto}
+.cc-ir{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#0A8FCC}
+.cc-ir svg{width:12px;height:12px}
+@media (max-width:900px){.cat-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.cuerpo{padding:4px 14px 24px}.cat-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cab{padding:28px 18px 26px}.cab .logo{height:72px}.cab h1{font-size:23px}.cab p{font-size:13.5px}
+  .cc-tx{padding:8px 9px 10px}.cc-n{font-size:12px}.cc-d{font-size:11px}}
+
+/* Pie de contacto (el mismo de salas-general, sin WhatsApp) */
+.firma{padding:6px 22px 30px}
+.ct{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;margin:18px 0 0;padding:24px 28px 24px 24px;border-radius:18px;
+  background:linear-gradient(135deg,#001A60 0%,#02358F 100%);color:#fff;box-shadow:0 14px 32px -16px rgba(0,26,96,.55);overflow:hidden}
+.ct::before{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(47,193,255,.16) 0%,rgba(47,193,255,0) 70%);pointer-events:none}
+.ct-marca{position:absolute;bottom:14px;right:20px;height:46px;width:auto;opacity:.85;pointer-events:none}
+.ct-foto{position:relative;width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 3px #2FC1FF,0 0 0 8px rgba(47,193,255,.15);background:#08ACF2;flex:none}
+.ct-foto>img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.ct-tx{position:relative;display:flex;flex-direction:column;min-width:0}
+.ct-tx b{font-family:'Montserrat',sans-serif;font-size:19px;font-weight:800;line-height:1.15;color:#fff}
+.ct-rol{font-size:13px;font-weight:700;line-height:1.3;color:#8FDDFF}
+.ct-dep{display:block;line-height:1.3;font-size:12px;color:rgba(255,255,255,.72)}
+.ct-datos{display:flex;flex-direction:column;gap:1px;margin-top:6px}
+.ct-datos a{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.35;color:#fff;text-decoration:none;width:max-content;max-width:100%}
+.ct-datos a svg{width:14px;height:14px;color:#8FDDFF;flex:none}
+.ct-datos a:hover{color:#8FDDFF}
+.ct-acc{position:relative;align-self:center;display:flex;flex-direction:column;gap:8px;margin:0 110px 0 0}
+.ct-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 16px;border-radius:999px;border:1px solid #fff;color:#001A60;background:#fff;
+  text-decoration:none;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.ct-btn svg{width:14px;height:14px;flex:none}
+.ct-btn:hover,.ct-btn:focus-visible{background:#06b3fd;border-color:#06b3fd;color:#fff}
+@media (max-width:820px){.ct{grid-template-columns:auto minmax(0,1fr)}.ct-acc{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;margin:0;padding-right:110px}.ct-marca{bottom:12px;height:50px}}
+@media (max-width:560px){.firma{padding:4px 14px 24px}
+  .ct{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:16px;padding:26px 16px 20px}
+  .ct-foto{width:92px;height:92px}.ct-tx{align-items:center}.ct-tx b{font-size:18px}.ct-datos{align-items:center}
+  .ct-acc{grid-column:auto;flex-direction:column;align-self:center;align-items:stretch;padding-right:0;margin:0;width:100%;max-width:250px}
+  .ct-marca{position:static;order:9;height:52px;margin-top:2px}}
+
+/* La ficha, en ventana (a pantalla completa en el teléfono) */
+.fx{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:rgba(2,8,26,.62);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fxEntra .2s ease both}
+.fx[hidden]{display:none}
+@keyframes fxEntra{from{opacity:0}to{opacity:1}}
+.fx-caja{position:relative;display:flex;flex-direction:column;width:min(900px,100%);max-height:100%;background:#fff;border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,10,40,.4);animation:fxSube .26s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fxSube{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.fx-top{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.98);border-bottom:1px solid #E5E9F0}
+.fx-volver{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 11px;border-radius:999px;border:1px solid #DCE6FA;background:#F4F8FF;color:#001A60;cursor:pointer;
+  font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:800;transition:background .15s,color .15s,border-color .15s}
+.fx-volver svg{width:15px;height:15px}
+.fx-volver:hover,.fx-volver:focus-visible{background:#08ACF2;border-color:#08ACF2;color:#fff;outline:none}
+.fx-top-n{flex:1;min-width:0;font-family:'Montserrat',sans-serif;font-weight:800;color:#001A60;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-x{flex:none;width:36px;height:36px;border-radius:999px;border:1px solid #E3E9F2;background:#fff;color:#001A60;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(0,26,96,.12);transition:background .2s,color .2s,transform .2s}
+.fx-x svg{width:16px;height:16px}
+.fx-x:hover,.fx-x:focus-visible{background:#001A60;border-color:#001A60;color:#fff;transform:rotate(90deg);outline:none}
+.fx-cuerpo{overflow-y:auto;display:grid;grid-template-columns:330px minmax(0,1fr);-webkit-overflow-scrolling:touch}
+.fx-izq{padding:20px 18px;background:#F7FAFD;border-right:1px solid #EDF1F7}
+.fx-galeria{position:sticky;top:0}
+.fx-foto{position:relative;background:#fff;border:1px solid #EDF1F7;border-radius:12px;height:270px;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
+.fx-foto img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.fx-flecha{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:999px;border:1px solid #DCE6FA;background:rgba(255,255,255,.94);color:#001A60;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,26,96,.15);padding:0}
+.fx-flecha svg{width:18px;height:18px}
+.fx-flecha:hover,.fx-flecha:focus-visible{background:#08ACF2;border-color:#08ACF2;color:#fff;outline:none}
+.fx-ant{left:8px}.fx-sig{right:8px}
+.fx-cont{position:absolute;bottom:8px;right:10px;padding:2px 9px;border-radius:999px;background:rgba(0,26,96,.72);color:#fff;font-size:11px;font-weight:700}
+.fx-mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fx-mini button{width:50px;height:50px;padding:0;border:1px solid #E3E9F2;border-radius:8px;background:#fff;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.fx-mini button:hover,.fx-mini button[aria-current="true"]{border-color:var(--sky);box-shadow:0 0 0 1px var(--sky)}
+.fx-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.fx-der{padding:20px 24px 28px;min-width:0}
+.fx-n{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:800;color:#001A60;margin:0 0 4px;line-height:1.2}
+.fx-gr{display:inline-block;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#0A8FCC;margin-bottom:4px}
+.fx-desc{margin:12px 0 4px;padding:14px 16px 14px 15px;border-radius:12px;background:#EEF8FE;border:1px solid #CDEBFB;border-left:4px solid #08ACF2;
+  font-size:14px;line-height:1.62;font-weight:500;color:#001A60;text-wrap:pretty}
+.fx-desc p{margin:0}
+.fx-desc b{font-weight:800;color:#0A8FCC}
+.seccion{margin-top:18px;padding-top:15px;border-top:1px solid #EEF2F7}
+.heading{display:inline-flex;align-items:center;background:#08ACF2;color:#fff;border-radius:999px;padding:5px 13px;line-height:1.2;margin:0 0 10px;
+  font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sec-clave .heading{background:#001A60}
+.parrafo{margin:0;font-size:13px;line-height:1.65;color:#334155}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{display:flex;align-items:center;gap:7px;border:1px solid #E3EBF5;background:#FBFDFF;border-radius:999px;padding:5px 13px 5px 11px;font-size:12px;color:#334155;line-height:1.45}
+.chips span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sky);flex:none}
+.sec-clave .chips span{background:#F5FAFF;border-color:#CFE6FA}
+.sec-clave .chips span::before{background:#001A60}
+.sec-cert{padding:13px 14px;border:1.5px solid #9CC9EE;border-radius:12px;background:#F2F8FE}
+.sec-cert .heading{background:#001A60;color:#fff}
+.cert-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.cert-lista li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:#334155}
+.cert-lista li svg{width:17px;height:17px;color:#0A8FCC;flex:none;margin-top:1px}
+.cert-lista li b{color:#001A60}
+.cert-tit{margin:10px 0 0;font-size:11px;font-weight:700;color:#64748B}
+@media (max-width:700px){
+  .fx{padding:0}
+  .fx-caja{width:100%;height:100%;max-height:none;border-radius:0}
+  .fx-cuerpo{grid-template-columns:minmax(0,1fr);flex:1}
+  .fx-izq{border-right:0;border-bottom:1px solid #EDF1F7;padding:14px}
+  .fx-galeria{position:static}
+  .fx-foto{height:min(62vw,300px)}
+  .fx-der{padding:16px 16px 28px}.fx-n{font-size:18px}
+}
+body.con-fx{overflow:hidden}
+@media print{.fx,.ir{display:none}}
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="filo"></div>
+  <header class="cab">
+    <img class="logo" src="../salas-general/oct-logo-blanco.png" alt="OpenCluster Tech">
+    <div class="rot">Salas multisensoriales · Catálogo completo</div>
+    <h1>Todos nuestros <em>productos</em></h1>
+    <p>Las cuatro alternativas propuestas son el equipamiento base de un núcleo de calma. Estos son los productos con los que cada espacio puede crecer por etapas. Si desean integrar cualquiera de ellos a la propuesta inicial, adecuamos la propuesta y les entregamos nuevamente toda la información técnica y económica.</p>
+  </header>
+  <nav class="ir" aria-label="Grupos de productos"><div class="ir-in" id="irGrupos"></div></nav>
+  <main class="cuerpo">
+    <p class="lead">Toquen un producto para ver su ficha: fotos, qué es, para quién está indicado y sus características.</p>
+    <div id="grupos"></div>
+  </main>
+  <footer class="firma">
+    <div class="ct">
+      <img class="ct-marca" src="../salas-general/oct-logo-blanco.png" alt="OpenCluster Tech">
+      <div class="ct-foto"><img src="../salas-general/rayen-ogalde.jpg" alt="Rayen Ogalde"></div>
+      <div class="ct-tx">
+        <b>Rayen Ogalde</b>
+        <span class="ct-rol">Directora de Proyectos de Salas Multisensoriales</span>
+        <span class="ct-dep">Departamento Comercial — OpenCluster Tech</span><span class="ct-datos"><a href="tel:+56956294723"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+56 9 5629 4723</a><a href="mailto:rayen.ogalde@opencluster-tech.cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>rayen.ogalde@opencluster-tech.cl</a><a href="https://www.opencluster-tech.cl" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>www.opencluster-tech.cl</a></span>
+      </div>
+      <div class="ct-acc">
+        <a class="ct-btn" href="mailto:rayen.ogalde@opencluster-tech.cl?subject=Propuesta%20OpenCluster%20Tech&amp;body=Hola%20Rayen%2C%20vi%20la%20propuesta%20de%20OpenCluster%20Tech%20y%20me%20gustar%C3%ADa%20conversar."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>Contáctanos por email</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="fx" id="fx" hidden>
+  <div class="fx-caja" role="dialog" aria-modal="true" aria-labelledby="fxTopN">
+    <div class="fx-top">
+      <button type="button" class="fx-volver" data-fx-cerrar="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>Volver</button>
+      <span class="fx-top-n" id="fxTopN"></span>
+      <button type="button" class="fx-x" data-fx-cerrar="1" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="fx-cuerpo" id="fxCuerpo"></div>
+  </div>
+</div>
+
+<script src="../salas-general/SensorialBodega.js"></script>
+<script src="../salas-general/NuestrasSalas.js"></script>
+<script>
+/* Catálogo «Todos nuestros productos», solo fichas técnicas. Mismo conjunto, agrupación y textos de grupo que la vista
+   «Todos nuestros productos» de salas-general. Los datos salen de SensorialBodega.js y NuestrasSalas.js; las
+   fichas que salas-general agrega dentro de su propia página (9 productos) van copiadas aquí, tal cual. */
+(function () {
+  var BASE = '../salas-general/';
+  var EXTRA = [{"n":"Enabler Socket+","img":"SalasMultisensoriales_Recortadas/enabler-socket.jpg","imgs":["SalasMultisensoriales_Recortadas/enabler-socket-1.jpg","SalasMultisensoriales_Recortadas/enabler-socket-2.jpg"],"que":"Enchufe que permite encender y apagar aparatos eléctricos —como las Estrellas SHX o el difusor de aromas— desde el sistema SHX, junto con la escena, o con cualquier pulsador o sistema de acceso adaptado.","trab":"Causa-efecto · Autonomía · Participación · Elección","ind":"Discapacidad física · Parálisis cerebral · Daño cerebral (ictus, traumatismo craneoencefálico)","inc":"","tec":"Funciona con 230 V. Medidas de 105 × 53 × 46 mm, sin contar el enchufe. Una entrada y una salida para pulsador (conector de 3,5 mm). Tres modos: encendido y apagado, pulsador y temporizado, de 1 segundo a 5 minutos.","car":"","mat":"","sellos":[],"desc":"Enchufe que enciende y apaga un aparato eléctrico —como las Estrellas SHX o el difusor de aromas— con un pulsador o desde el Sistema SHX, junto con la escena.","frase":"Enciende y apaga un aparato eléctrico con un pulsador o un sistema de acceso adaptado."},{"n":"Fibra óptica Luminea 2m","img":"SalasMultisensoriales_Recortadas/fibra-optica-azul.jpg","imgs":["SalasMultisensoriales_Recortadas/fibra-optica-luminea-2m.jpg","SalasMultisensoriales_Recortadas/fibra-optica-luminea-2m-4.jpg","SalasMultisensoriales_Recortadas/fibra-optica-luminea-2m-5.jpg"],"que":"Fibra óptica Luminea de 2 metros, con 150 hilos de luz, para estimulación visual y sensorial: una luz que se mira, se toca y se recorre.","trab":"","ind":"Parálisis cerebral · Trastorno del espectro autista · Daño cerebral: ictus, traumatismo craneoencefálico · Discapacidad intelectual · Personas mayores · Discapacidad visual · Niños pequeños, atención temprana","inc":"Haz de 150 fibras ópticas de 2 m, fuente de luz, cable DMX de 6 m, alimentador y llave para fijar las fibras.","tec":"Fuente de luz de 18 × 8 × 5 cm y 6 W. Necesita un enchufe.","car":"Fibras ópticas de alta calidad para garantizar una mayor durabilidad. Alta luminosidad. Funciona de forma automática sin necesidad de controlador. Entrada de conmutador para modo causa-efecto (alterna encendido/cambio de color) y modo secuencial (secuencia cíclica de colores). Compatible con el Sistema SHX, Luminea App, DMX, y receptor de radiofrecuencia para controladores del sistema.","mat":"","sellos":[],"desc":"Fibra óptica Luminea de 2 m, con 150 hilos de luz muy brillantes, para estimular la vista y el tacto. Una luz que se mira, se toca y se recorre. Al enchufarla funciona sola, en modo automático, sin mando; también con un pulsador, con el mando de seis botones, desde la aplicación Luminea o desde el Sistema SHX.","frase":"Estimula la vista y el tacto. Según cómo se use, el mismo equipo regula o activa."},{"n":"Planeta Luminea","img":"SalasMultisensoriales_Recortadas/planeta-luminea.jpg","imgs":[],"que":"Una esfera de luz suave que invita a la calma o despierta la atención. En dos tamaños.","trab":"","ind":"","inc":"","tec":"","car":"","mat":"","sellos":[],"desc":"Una esfera de luz suave que invita a la calma o despierta la atención. En dos tamaños.","frase":"Una esfera de luz suave que invita a la calma o despierta la atención. En dos tamaños."},{"n":"Router Luminea","img":"SalasMultisensoriales_Recortadas/router-luminea.jpg","imgs":["SalasMultisensoriales_Recortadas/router-luminea-1.jpg"],"que":"Gestiona y sincroniza de forma centralizada los dispositivos de iluminación Luminea, para personalizar cada experiencia sensorial y simplificar su control.","trab":"","ind":"Salas multisensoriales y otros espacios equipados con dispositivos Luminea","inc":"","tec":"Medidas de 146 × 111 × 28 mm, sin adaptador. Alimentación de 110 a 240 V AC (50–60 Hz), con salida de 5 V DC y 1 A máximo.","car":"Compatible con el Sistema SHX · Compatible con la aplicación Luminea (Android) · Los equipos Luminea se conectan solos a su red · No necesita internet","mat":"","sellos":[],"desc":"Router que crea la red propia de la sala: el tubo de burbujas y la fibra óptica se conectan solos a ella y se manejan juntos desde la aplicación Luminea, en un teléfono o una tablet Android. Se pide junto con los equipos Luminea para que lleguen configurados de fábrica, y no necesita internet.","frase":"Une las luces de la sala para manejarlas juntas."},{"n":"Alfombra Luminea","img":"SalasMultisensoriales_Recortadas/alfombra-luminea-oficial.jpg","imgs":[],"que":"Un suelo de luz de 2&nbsp;×&nbsp;1&nbsp;m que responde al contacto: invita a moverse, pisar y explorar.","trab":"","ind":"","inc":"","tec":"","car":"","mat":"","sellos":[],"desc":"Un suelo de luz de 2&nbsp;×&nbsp;1&nbsp;m que responde al contacto: invita a moverse, pisar y explorar.","frase":"Un suelo de luz de 2&nbsp;×&nbsp;1&nbsp;m que responde al contacto: invita a moverse, pisar y explorar."},{"n":"Lámpara Luminea","img":"SalasMultisensoriales_Recortadas/lampara-luminea.jpg","imgs":[],"que":"Luz que cambia de color y ordena el ambiente, en un rincón o en una sala completa.","trab":"","ind":"","inc":"","tec":"","car":"","mat":"","sellos":[],"desc":"Luz que cambia de color y ordena el ambiente, en un rincón o en una sala completa.","frase":"Luz que cambia de color y ordena el ambiente, en un rincón o en una sala completa."},{"n":"Almohada vibrante","img":"SalasMultisensoriales_Recortadas/almohada-vibrante.jpg","que":"Cojín de 35 × 35 cm que vibra al abrazarlo, con un efecto calmante. Se limpia con agua y jabón suave.","ind":"Parálisis cerebral · Trastorno del espectro autista · Daño cerebral · Discapacidad intelectual · Personas mayores · Discapacidad visual · Discapacidad auditiva · Atención temprana"},{"n":"Peso para hombros Lola la Oruga grande","img":"SalasMultisensoriales_Recortadas/lola-la-oruga-grande.jpg","que":"Una oruga de 117 cm que se pone sobre los hombros y, con su peso, da una presión que calma. Trae funda azul suave y se lava a máquina.","ind":"Trastorno del espectro autista · Discapacidad intelectual"},{"n":"Columpio Saco Cocoon Niño","img":"SalasMultisensoriales_Recortadas/columpio-saco-cocoon-1.jpg","imgs":["SalasMultisensoriales_Recortadas/columpio-saco-cocoon-2.jpg","SalasMultisensoriales_Recortadas/columpio-saco-cocoon-3.jpg"],"que":"Da estimulación vestibular, la que trabaja el equilibrio y la noción de movimiento, y una gran sensación de seguridad y contención. Se usa envuelto o sentado dentro; si se sueltan dos cintas, se convierte en una hamaca que cuelga de un solo punto.","trab":"Equilibrio · Noción de movimiento · Seguridad y contención","ind":"","inc":"El columpio y 2 mosquetones de seguridad.","tec":"Alto 127 cm · Soporta hasta 70 kg · Peso del columpio 1 kg · Altura mínima de techo 2,4 m · Espacio libre alrededor 1,8 m · Malla de nylon blanda que no pellizca, partes de vinilo y seis cintas para colgarlo.","car":"Se usa con un cilindro de rotación y un mosquetón de seguridad de acero, y necesita un anclaje firme en el techo.","mat":"","sellos":[],"desc":"Columpio tipo saco, talla niño, que entrega el estímulo de movimiento desde otra perspectiva. El niño va envuelto o sentado dentro, y se siente seguro y contenido. La malla se estira y se adapta a la forma y al tamaño de cada niño.","frase":"Columpio tipo saco, talla niño, que envuelve y contiene."}];
+  var GR = [{"id":"cg-shx","t":"Sistema SHX","d":"Une la luz, el sonido, la imagen y la vibración en una sola escena, y todo lo que se le conecta.","p":["Sistema SHX Compact","Estrellas SHX","Enabler Socket+","Kit Voz SHX","Ventilador SHX","Sensory Cube grande","Barra LED UV SHX","Foco de luz UV LED SHX","SHX Rack","Panel táctil SHX"]},{"id":"cg-luminea","t":"Luminea","d":"La línea de luz interactiva: tubos, fibras, cortinas y piscinas que se manejan desde la app gratuita.","p":["Rincón Luminea con tablet","Tubo de burbujas Luminea","Fibra óptica Luminea 2m","Fibra óptica Luminea 3m","Ducha Luminea","Cortina Luminea","Planeta Luminea","Línea LED Luminea Para Techo 5 Metros","Piscina Luminea vibroacústica","Button 1","Button 6","Router Luminea","Piscina Luminea","Cielo Luminea circular","Alfombra Luminea","Lámpara Luminea"]},{"id":"cg-vibro","t":"Vibroacústicos","d":"La música se escucha y se siente en el cuerpo como una vibración suave.","p":["Butaca relax vibroacústica","Puff transformable vibroacústico","Cojín vibroacústico","Almohada vibrante","Kit vibroacústico Bluetooth","Amplificador vibroacústico adicional","Cama de agua vibroacústica","Balancín de terapia vibroacústico"]},{"id":"cg-presion","t":"Presión profunda","d":"Peso y presión firme y pareja, que ayudan a volver a la calma.","p":["Manta de peso azul y roja mediana 2,2 kg","Manta de peso gris y roja grande 3,6 kg","Peso para hombros Lola la Oruga grande","Saco de danza propioceptivo talla M","Set De Peso Muñecas y Tobillos","Manta De Peso 9KG","Chaleco De Peso","Chaleco De Presión","Rodillo de presión"]},{"id":"cg-mov","t":"Movimiento y juego","d":"Para balancearse, girar, buscar el equilibrio y dejarse caer sin riesgo.","p":["Piscina de bolas alta","Piscina de bolas mediana","Columpio Flexor","Columpio Rulo 2 en 1","Columpio Plataforma De Balanceo Modificada","Columpio Saco Cocoon Niño","Columpio Saco Elástico - Niño","Columpio Hamaca - Adulto","Columpio Plataforma de Balanceo Advantage","Correa Elástica Vertical","Muro de Escalada con Colchonetas","Túnel De Espuma Gigante","Set N° 19, 6 Piezas - Espuma","Peonza gigante","Pelota cacahuete","Pelota de terapia de diámetro 45 cm","Pelota de terapia de diámetro 55 cm","Tabla Scooter 40cm","Sensory Step","Escalera grande","Balancín 120x30x60","Respaldo foam cóncavo","Respaldo foam convexo"]},{"id":"cg-colgar","t":"Para colgar los columpios","d":"Lo que se necesita para colgar los columpios del techo y ajustar su altura.","p":["Kit De Suspensión y Ajuste En Altura","Chapa + perno de alta resistencia"]},{"id":"cg-otros","t":"Aromaterapia, tacto y luz ultravioleta","d":"El olfato, el tacto, la propia imagen en el espejo, las burbujas, los destellos de luz y los materiales que brillan con luz ultravioleta.","p":["Difusor de aromaterapia","Kit de iniciación de aromaterapia","Kit de masaje","Conjunto de discos táctiles para pies y manos","Alfombra Sensorial Tierra Alegre","Sensory Feet 1.1","Espejo grande recto","Bolsa material Ultravioleta","Foco de luz UV LED","Espejo grande curvo","Máquina de burbujas","Kit de bola de espejos mediana"]}];
+
+  var P = (window.SENSORIAL_BODEGA || []).concat(window.NUESTRAS_EXTRA || []);
+  EXTRA.forEach(function (x) { if (!P.some(function (p) { return p.n === x.n; })) P.push(x); });
+  P.forEach(function (p) { if (p.n === 'Puff transformable vibroacústico') { p.imgCard = '../gore-antofagasta-productos/fotos/puff-dos-ninos.jpg'; p.imgs = [p.img].concat(p.imgs || []); p.img = '../gore-antofagasta-productos/fotos/puff-nina.jpg'; } });
+  function prod(n) { for (var i = 0; i < P.length; i++) if (P[i].n === n) return P[i]; return null; }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  /* ninguna referencia a precios: se quita la oración completa que la tenga */
+  var NO = /\$|\bIVA\b|precio|valor|costo|margen/i;
+  function limpio(t) {
+    t = String(t == null ? '' : t).replace(/&nbsp;/g, ' '); if (!NO.test(t)) return t;
+    return (t.match(/[^.]+(\.|$)\s*/g) || []).filter(function (o) { return !NO.test(o); }).join('').trim();
+  }
+  function foto(f) { f = String(f || ''); return /^(https?:|data:|\.\.\/|\/)/.test(f) ? f : BASE + f; }
+  function primera(t) { t = String(t || ''); var k = t.indexOf('. '); return k > 0 ? t.slice(0, k + 1) : t; }
+  function fotosDe(p) { var l = []; if (p.img) l.push(p.img); (p.imgs || []).forEach(function (f) { if (f && l.indexOf(f) < 0) l.push(f); }); return l.map(foto); }
+
+  var IC_IR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+  /* 1 · Botones de salto y grupos */
+  var hechos = {}, total = 0;
+  document.getElementById('irGrupos').innerHTML = GR.map(function (g) {
+    return '<a class="pd-ir" href="#' + g.id + '">' + esc(g.t) + ' <i>' + g.p.length + '</i></a>';
+  }).join('');
+  document.getElementById('grupos').innerHTML = GR.map(function (g) {
+    return '<section class="cat-gr" id="' + g.id + '"><div class="cat-gr-c"><h2>' + esc(g.t) + '<small>' + g.p.length + (g.p.length === 1 ? ' producto' : ' productos') + '</small></h2><span>' + esc(g.d) + '</span></div>' +
+      '<div class="cat-g">' + g.p.map(function (n) {
+        if (hechos[n]) return ''; hechos[n] = 1; total++;
+        var p = prod(n) || { n: n };
+        return '<button type="button" class="cat-c" data-ficha="' + esc(n) + '">' +
+          '<span class="cc-f"><img src="' + esc(foto(p.imgCard || p.img || 'isotipo-oct.png')) + '" alt="' + esc(n) + '" loading="lazy"></span>' +
+          '<span class="cc-tx"><span class="cc-n">' + esc(n) + '</span><span class="cc-d">' + esc(limpio(primera(p.desc || p.que))) + '</span>' +
+          '<span class="cc-ir">Ver la ficha' + IC_IR + '</span></span></button>';
+      }).join('') + '</div></section>';
+  }).join('');
+  document.documentElement.setAttribute('data-productos', total);
+
+  /* 2 · La ficha: las mismas secciones y el mismo orden de la ficha de salas-general */
+  function chips(txt) {
+    var p = String(txt).split('·').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (p.length < 2) return '<p class="parrafo">' + esc(txt) + '</p>';
+    return '<div class="chips">' + p.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+  }
+  function seccion(titulo, cuerpo, clase) { return cuerpo ? '<div class="seccion' + (clase ? ' ' + clase : '') + '"><div class="heading">' + titulo + '</div>' + cuerpo + '</div>' : ''; }
+  function descHTML(t) {
+    return esc(t).replace(/(^|\. )(Tejido|Espuma|Materiales|Luz ultravioleta|Seguridad eléctrica):/g, function (m, a, b) { return a + '<b>' + b + ':</b>'; });
+  }
+  /* Certificaciones: mismas reglas y mismos textos que salas-general (salen de los sellos del producto) */
+  function certificacionesDe(p) {
+    var s = (p.sellos || []).join(' | '), L = [];
+    var pvc = /transpiraci|contacto directo/i.test(s);
+    var tapiz = pvc || /antimicrob|antibacter|antimic|abrasi|ign[ií]fug/i.test(s);
+    var espuma = /beb[eé]s/i.test(s);
+    if (p.matQ) L.push(['Materiales', p.matQ + '.']);
+    else if (tapiz || espuma) L.push(['Materiales', [tapiz ? (pvc ? 'Tejido de PVC' : 'Tapizado en tejido técnico') : '', espuma ? 'espuma de poliuretano' : (/cama de agua/i.test(p.n || '') ? 'colchón de agua' : '')].filter(Boolean).join(' y ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.']);
+    if (/transpiraci/i.test(s)) L.push(['Impermeable de verdad', 'Ni el sudor, ni la saliva, ni la orina, ni la sangre traspasan el tapizado: todo queda en la superficie y sale con un paño. En segundos queda listo para el siguiente niño, sin que el relleno se moje.']);
+    if (/contacto directo con la piel/i.test(s)) L.push(['Seguro para la piel de los niños', 'Pensado para estar en contacto directo con la piel todo el día. Un laboratorio europeo lo analizó y confirmó que está libre de lo que más preocupa en productos infantiles: formaldehído, plomo, cadmio, colorantes dañinos y ftalatos. En algunas pruebas cumple incluso la exigencia de los artículos para bebés.']);
+    if (/antimicrob|antibacter|antimic/i.test(s)) L.push(['Higiénico desde fábrica', 'El tejido trae incorporada una protección contra bacterias, hongos y levaduras, que lo mantiene en buen estado aunque lo usen muchos niños cada día.']);
+    if (espuma) L.push(['Relleno con calidad de artículos para bebés', 'La espuma del interior tiene el sello europeo de salud en su categoría más exigente, la de los artículos para bebés.' + (/metales pesados/i.test(s) ? ' Y se fabrica sin metales pesados ni químicos contra el fuego dañinos.' : '')]);
+    if (/71-3/.test(s)) L.push(['Seguro aunque se lo lleven a la boca', 'Cumple la norma europea de seguridad de juguetes. Sus plastificantes no tienen ftalatos, no contiene metales pesados y es apto para artículos de bebé.']);
+    if (/ign[ií]fug/i.test(s)) L.push(['Más seguridad frente al fuego', 'Material que resiste la llama y no la propaga.']);
+    if (/abrasi/i.test(s)) L.push(['Hecho para durar', 'Tejido de alta resistencia al desgaste, pensado para el uso intensivo de todos los días.']);
+    if (/REACH|sustancias qu/i.test(s)) L.push(['Libre de químicos restringidos', 'Fabricado sin las sustancias que Europa prohíbe o limita.']);
+    if (/Marcado CE/i.test(s)) L.push(['Seguridad eléctrica europea', 'Lleva el marcado CE: cumple las reglas de seguridad eléctrica de Europa y convive sin interferencias con los demás aparatos.']);
+    if (/^Foco de luz UV LED( SHX)?$/.test(p.n || '')) L.push(['Luz ultravioleta segura', 'Su fabricante alemán declara la seguridad de la luz para la vista y la piel, y de exposición a campos electromagnéticos, según norma europea.']);
+    if (!L.length && p.mat) L.push(['Materiales', p.mat + '.']);
+    return L;
+  }
+  function bloqueMateriales(p) {
+    var L = certificacionesDe(p); if (!L.length) return '';
+    var ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>';
+    var tit = p.matTit && p.matTit !== 'Materiales' && (p.sellos || []).length ? '<p class="cert-tit">' + esc(p.matTit) + '</p>' : '';
+    return '<div class="seccion sec-cert"><div class="heading">Materiales y certificaciones</div><ul class="cert-lista">' +
+      L.map(function (x) { return '<li>' + ic + '<span><b>' + esc(x[0]) + '.</b> ' + esc(limpio(x[1])) + '</span></li>'; }).join('') + '</ul>' + tit + '</div>';
+  }
+  function grupoDe(n) { for (var i = 0; i < GR.length; i++) if (GR[i].p.indexOf(n) >= 0) return GR[i].t; return ''; }
+
+  var fx = document.getElementById('fx'), cu = document.getElementById('fxCuerpo'), topN = document.getElementById('fxTopN');
+  var abierta = '', conHist = false, fotos = [], kFoto = 0;
+  var IC_ANT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  var IC_SIG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+  function pinta(n) {
+    var p = prod(n); if (!p) return false;
+    fotos = fotosDe(p); kFoto = 0;
+    var gal = '<div class="fx-galeria"><div class="fx-foto" id="fxFoto">' +
+      (fotos.length ? '<img src="' + esc(fotos[0]) + '" alt="' + esc(p.n) + '" id="fxImg">' : '') +
+      (fotos.length > 1 ? '<button type="button" class="fx-flecha fx-ant" data-paso="-1" aria-label="Foto anterior">' + IC_ANT + '</button>' +
+        '<button type="button" class="fx-flecha fx-sig" data-paso="1" aria-label="Foto siguiente">' + IC_SIG + '</button>' +
+        '<span class="fx-cont" id="fxCont">1 / ' + fotos.length + '</span>' : '') + '</div>' +
+      (fotos.length > 1 ? '<div class="fx-mini">' + fotos.map(function (f, i) {
+        return '<button type="button" data-foto="' + i + '"' + (i === 0 ? ' aria-current="true"' : '') + ' aria-label="Foto ' + (i + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"></button>';
+      }).join('') + '</div>' : '') + '</div>';
+    var desc = limpio(p.desc), que = limpio(p.que);
+    cu.innerHTML = '<div class="fx-izq">' + gal + '</div>' +
+      '<div class="fx-der">' +
+        '<span class="fx-gr">' + esc(grupoDe(p.n)) + '</span>' +
+        '<h2 class="fx-n">' + esc(p.n) + '</h2>' +
+        (desc && desc !== que ? '<div class="fx-desc"><p>' + descHTML(desc) + '</p></div>' : '') +
+        seccion('Qué es y para qué sirve', que ? '<p class="parrafo">' + esc(que) + '</p>' : '') +
+        seccion('Qué se trabaja con él', limpio(p.trab) ? chips(limpio(p.trab)) : '') +
+        seccion('Indicado para', limpio(p.ind) ? chips(limpio(p.ind)) : '', 'sec-clave') +
+        seccion('Características', limpio(p.car) ? chips(limpio(p.car)) : '') +
+        seccion('Características técnicas', limpio(p.tec) ? '<p class="parrafo">' + esc(limpio(p.tec)) + '</p>' : '') +
+        bloqueMateriales(p) +
+        seccion('Qué incluye la entrega', limpio(p.inc) ? '<p class="parrafo">' + esc(limpio(p.inc)) + '</p>' : '') +
+      '</div>';
+    topN.textContent = p.n;
+    fx.hidden = false; document.body.classList.add('con-fx'); cu.scrollTop = 0; abierta = n;
+    return true;
+  }
+  function verFoto(k) {
+    if (!fotos.length) return;
+    kFoto = (k + fotos.length) % fotos.length;
+    var img = document.getElementById('fxImg'); if (img) img.src = fotos[kFoto];
+    var c = document.getElementById('fxCont'); if (c) c.textContent = (kFoto + 1) + ' / ' + fotos.length;
+    [].forEach.call(cu.querySelectorAll('[data-foto]'), function (b) { if (+b.getAttribute('data-foto') === kFoto) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  function cierraVista() { if (!abierta) return; abierta = ''; fx.hidden = true; cu.innerHTML = ''; document.body.classList.remove('con-fx'); }
+  function hashDe(n) { return '#ficha=' + encodeURIComponent(n); }
+  function abre(n) {
+    if (!pinta(n)) return;
+    try { if (!conHist) { history.pushState({ ficha: n }, '', hashDe(n)); conHist = true; } else history.replaceState({ ficha: n }, '', hashDe(n)); } catch (e) {}
+  }
+  function cierra() {
+    if (conHist) { conHist = false; try { history.back(); } catch (e) { cierraVista(); } }
+    else { cierraVista(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  }
+  function fichaDelHash() { var m = /#ficha=([^&]+)/.exec(location.hash); if (!m) return ''; try { return decodeURIComponent(m[1]); } catch (e) { return ''; } }
+  window.addEventListener('popstate', function () { var n = fichaDelHash(); if (n && prod(n)) pinta(n); else { conHist = false; cierraVista(); } });
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var b = t.closest && t.closest('[data-ficha]'); if (b) { abre(b.getAttribute('data-ficha')); return; }
+    if ((t.closest && t.closest('[data-fx-cerrar]')) || t === fx) { cierra(); return; }
+    var s = t.closest && t.closest('[data-paso]'); if (s) { verFoto(kFoto + (+s.getAttribute('data-paso'))); return; }
+    var m = t.closest && t.closest('[data-foto]'); if (m) { verFoto(+m.getAttribute('data-foto')); return; }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (!abierta) return;
+    if (ev.key === 'Escape') cierra();
+    else if (ev.key === 'ArrowRight') verFoto(kFoto + 1);
+    else if (ev.key === 'ArrowLeft') verFoto(kFoto - 1);
+  });
+  /* deslizar la foto con el dedo */
+  var x0 = null, y0 = null;
+  cu.addEventListener('touchstart', function (ev) { if (!ev.target.closest('#fxFoto')) { x0 = null; return; } x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+  cu.addEventListener('touchend', function (ev) {
+    if (x0 === null) return; var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) verFoto(kFoto + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* un link con #ficha=<nombre> abre esa ficha directo */
+  var n0 = fichaDelHash(); if (n0 && prod(n0)) pinta(n0);
+})();
+</script>
+</body>
+</html>
