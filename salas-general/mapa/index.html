@@ -93,6 +93,7 @@ button{font:inherit}
 /* ficha completa */
 .ficha{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .ficha.ver{display:block}
+body.solo .cab,body.solo .mapa,body.solo .lista,body.solo .aviso{display:none!important}body.solo .cuerpo{grid-template-columns:1fr;max-width:820px}
 .f-barra{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .f-atras{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--navy);font:700 14px Montserrat,sans-serif;cursor:pointer;padding:4px 2px}
 .f-atras svg{width:18px;height:18px}
@@ -528,6 +529,7 @@ function abrirFicha(s) {
       (s.video ? '<a class="video" href="' + s.video.url + '" target="_blank" rel="noopener">' + ICON.play + esc(s.video.texto) + '</a>' : '') +
     '</div>';
   ficha.querySelector('.f-atras').onclick = cerrarFicha;
+  if (SOLO) { const b = ficha.querySelector('.f-atras'); b.lastChild.textContent = 'Ver todas las salas en el mapa'; b.onclick = () => { location.href = './'; }; }
   ficha.querySelectorAll('.f-pasos button').forEach(b => b.onclick = () => abrirFicha(visibles[(i + Number(b.dataset.p) + visibles.length) % visibles.length]));
   ficha.querySelectorAll('.g-minis button').forEach(b => b.onclick = () => {
     const f = s.fotos[Number(b.dataset.k)];
@@ -538,6 +540,8 @@ function abrirFicha(s) {
   if (!esTactil()) { const top = ficha.getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top, behavior:'smooth' }); }
   else ficha.scrollTop = 0;
 }
+const SOLO = new URLSearchParams(location.search).has('solo');
+if (SOLO) document.body.classList.add('solo');
 function cerrarFicha() { fichaActual = null; marcar(null); ficha.classList.remove('ver'); lista.style.display = ''; }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarTarjeta(); if (fichaActual) cerrarFicha(); } });
 
