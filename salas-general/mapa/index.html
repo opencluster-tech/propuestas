@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salas que ya están funcionando · OpenCluster Tech</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="isotipo-oct.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001A60;--navy2:#0B2A7E;--sky:#08ACF2;--sky2:#7FDBFF;--ink:#1F2937;--mut:#5B6474;--line:#DCE6F2;--wash:#F3F8FD;--vib:#6D5BD0;--mov:#10A37F}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wash);color:var(--ink);font:500 15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;color:var(--navy);margin:0}
+button{font:inherit}
+
+/* barra superior con «Volver al documento» */
+.barra{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:linear-gradient(120deg,var(--navy),var(--navy2));box-shadow:0 2px 14px rgba(0,26,96,.35)}
+.volver{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;background:var(--sky);color:#fff;font:800 16px Montserrat,sans-serif;padding:10px 20px 10px 12px;border-radius:999px;box-shadow:0 0 0 5px rgba(8,172,242,.25)}
+.volver:hover{background:#0797d6}
+.volver svg{width:26px;height:26px;flex:none}
+.logo{height:44px;width:auto}
+.aviso{display:none;margin:0;padding:10px 16px;background:var(--navy2);color:var(--sky2);font:600 14px Manrope,sans-serif;text-align:center}
+
+/* encabezado */
+.cab{max-width:1320px;margin:0 auto;padding:26px 24px 8px}
+.cab h1{font-size:34px;font-weight:800;line-height:1.15}
+.cab h1 em{font:400 1.25em 'Kaushan Script',cursive;font-style:normal;color:var(--sky);margin-right:.12em}
+.cifras{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.cifra{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.cifra b{font:800 26px Montserrat,sans-serif;color:var(--navy)}
+.cifra span{font-size:13px;color:var(--mut);line-height:1.2}
+.cifra svg{width:26px;height:26px;color:var(--sky)}
+
+/* cuerpo: mapa a un lado, lista/ficha al otro */
+.cuerpo{max-width:1320px;margin:0 auto;padding:12px 24px 40px;display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:28px;align-items:start}
+.mapa{position:relative;background:linear-gradient(180deg,#E6F4FD,#F3F8FD);border:1px solid var(--line);border-radius:18px;padding:10px 8px}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .pie{margin:4px 8px 2px;font-size:12px;color:var(--mut)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 8px 6px;font-size:12.5px;color:var(--mut)}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+.chile{fill:#fff;stroke:#9DC9EA;stroke-width:1.2;stroke-linejoin:round}
+.ciudad{font:600 9.5px Manrope,sans-serif;fill:#7C8BA1;paint-order:stroke;stroke:#EEF6FD;stroke-width:3px;stroke-linejoin:round}
+.ciudad.con-sala{font-weight:700;font-size:10.5px;fill:#001A60}
+.oceano{font:700 10px Montserrat,sans-serif;fill:#9DC9EA;letter-spacing:4px}
+.guia{stroke:var(--navy);stroke-width:.9;stroke-dasharray:2 2;opacity:.55}
+.real{fill:var(--navy)}
+.punto{cursor:pointer;outline:none}
+.punto .halo{fill:currentColor;opacity:.18;transition:r .2s}
+.punto .nucleo{fill:currentColor;stroke:#fff;stroke-width:2.2}
+.punto .toque{fill:transparent}
+.punto:hover .halo,.punto.activo .halo,.punto:focus-visible .halo{r:17}
+.punto.proximo .nucleo{fill:#fff;stroke:currentColor;stroke-width:3}
+.leyenda i.hueco{background:#fff!important;border:2.5px solid var(--sky);width:12px;height:12px}
+.punto.activo .nucleo{stroke:var(--navy);stroke-width:2.6}
+
+/* tarjeta flotante (hover / toque) */
+.tarjeta{position:absolute;z-index:20;width:300px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(0,26,96,.22);border:1px solid var(--line);overflow:hidden;pointer-events:auto;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;visibility:hidden}
+.tarjeta.ver{opacity:1;transform:none;visibility:visible}
+.t-cab{padding:11px 14px 10px}
+.t-tipo{display:inline-flex;align-items:center;gap:6px;font:700 11.5px Manrope,sans-serif;color:var(--sky);text-transform:uppercase;letter-spacing:.5px}
+.t-tipo i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.t-cab h3{font-size:15px;line-height:1.25;margin-top:3px}
+.t-lugar{font-size:12.5px;color:var(--mut);margin-top:2px}
+.t-mas{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.tarjeta.abierta .t-mas{max-height:520px}
+.t-foto{margin:0}
+.t-foto img{display:block;width:100%;height:150px;object-fit:cover;background:var(--wash)}
+.t-foto figcaption{font-size:11px;color:var(--mut);padding:4px 14px 0}
+.t-datos{list-style:none;margin:0;padding:8px 14px 4px}
+.t-datos li{display:flex;gap:8px;font-size:13px;line-height:1.35;padding:4px 0}
+.t-datos svg{width:16px;height:16px;flex:none;color:var(--sky);margin-top:1px}
+.t-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 14px 14px;width:calc(100% - 28px);border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 13.5px Montserrat,sans-serif;padding:9px 12px;cursor:pointer}
+.t-btn svg{width:16px;height:16px}
+.t-cerrar{display:none}
+
+/* columna derecha */
+.lado{min-width:0}
+.lista h2{font-size:19px;margin:2px 0 12px}
+.filas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fila{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.fila:hover,.fila.activo{border-color:var(--sky);box-shadow:0 6px 18px rgba(8,172,242,.18)}
+.fila img{width:74px;height:74px;border-radius:10px;object-fit:cover;flex:none;background:var(--wash)}
+.fila b{display:block;font:700 14px/1.25 Montserrat,sans-serif;color:var(--navy)}
+.fila small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
+.fila .ft{font:700 11px Manrope,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.grupo{font:700 12px Manrope,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+.grupo:first-of-type{margin-top:0}
+
+/* ficha completa */
+.ficha{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ficha.ver{display:block}
+.f-barra{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.f-atras{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--navy);font:700 14px Montserrat,sans-serif;cursor:pointer;padding:4px 2px}
+.f-atras svg{width:18px;height:18px}
+.f-pasos{display:flex;gap:6px}
+.f-pasos button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;display:grid;place-items:center}
+.f-pasos svg{width:16px;height:16px}
+.f-cuerpo{padding:12px 16px 16px}
+.f-cuerpo h2{font-size:19px;line-height:1.2;margin-top:4px}
+.f-lugar{color:var(--mut);margin-top:4px;display:flex;align-items:center;gap:6px}
+.f-lugar svg{width:16px;height:16px;color:var(--sky)}
+.galeria{margin:10px 0 2px}
+.g-grande{margin:0}
+.g-grande img{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:12px;background:var(--wash)}
+.g-grande figcaption{font-size:12px;color:var(--mut);margin-top:5px}
+.g-grande img.entera{object-fit:contain;max-height:300px;background:#000}
+.g-minis{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+.g-minis button{flex:none;border:2px solid transparent;border-radius:9px;padding:0;cursor:pointer;background:none}
+.g-minis button.sel{border-color:var(--sky)}
+.g-minis img{display:block;width:60px;height:44px;object-fit:cover;border-radius:7px}
+.f-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.dato{background:var(--wash);border-radius:10px;padding:8px 10px;display:flex;gap:10px}
+.dato svg{width:20px;height:20px;flex:none;color:var(--sky);margin-top:2px}
+.dato small{display:block;font:700 11px Manrope,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.dato span{display:block;font-size:13px;line-height:1.35;color:var(--ink)}
+.f-sec{font-size:14px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.estado{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid #B9C6D8;border-radius:999px;color:var(--mut);font:600 10.5px Manrope,sans-serif;text-transform:none;letter-spacing:0;vertical-align:1px}
+.chips li{background:#E6F4FD;color:var(--navy);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.nota{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--sky);background:var(--wash);border-radius:0 10px 10px 0;font-size:14px}
+.video{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--sky);color:#fff;text-decoration:none;font:700 14px Montserrat,sans-serif;padding:9px 18px 9px 12px;border-radius:999px}
+.video svg{width:20px;height:20px}
+
+/* celular y tablet: apilado */
+@media (max-width:900px){
+  .cab{padding:18px 16px 4px}
+  .cab h1{font-size:26px}
+  .cifra{padding:6px 10px}.cifra b{font-size:21px}
+  .cuerpo{grid-template-columns:1fr;padding:10px 12px 30px;gap:18px}
+  .mapa{max-width:460px;width:100%;margin:0 auto}
+  .tarjeta{position:fixed;left:10px!important;right:10px;top:auto!important;bottom:10px;width:auto;max-width:520px;margin:0 auto;border-radius:16px}
+  .tarjeta .t-foto img{height:170px}
+  .t-cerrar{display:grid;place-items:center;position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+  .t-cerrar svg{width:16px;height:16px}
+  .ficha.ver{position:fixed;inset:0;z-index:40;border-radius:0;border:0;overflow-y:auto}
+  .f-barra{position:sticky;top:0;background:#fff;z-index:1}
+  .volver{font-size:14px;padding:8px 14px 8px 10px}.volver svg{width:22px;height:22px}.logo{height:24px}
+}
+</style>
+</head>
+<body>
+<div class="barra">
+  <button class="volver" type="button" id="volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Volver al documento</button>
+  <img class="logo" src="oct-logo-blanco.png" alt="OpenCluster Tech">
+</div>
+<p class="aviso" id="aviso">El documento sigue abierto en la otra pestaña del navegador.</p>
+
+<header class="cab">
+  <h1><em>Salas</em> que ya están funcionando</h1>
+  <div class="cifras" id="cifras"></div>
+</header>
+
+<main class="cuerpo">
+  <section class="mapa" id="mapa" aria-label="Mapa de Chile con las salas instaladas">
+    <div class="leyenda" id="leyenda"></div>
+    <svg id="svg" viewBox="0 0 340 1170" role="img" aria-label="Mapa de Chile"></svg>
+    <p class="pie">Cada punto está ubicado en la comuna de la sala.</p>
+    <div class="tarjeta" id="tarjeta" role="dialog" aria-live="polite"></div>
+  </section>
+
+  <section class="lado">
+    <div class="lista" id="lista"></div>
+    <article class="ficha" id="ficha" aria-live="polite"></article>
+  </section>
+</main>
+
+<script>
+/* =====================================================================
+   DATOS DE LAS SALAS
+   - confirmado:false  → la sala no se muestra mientras MOSTRAR_SIN_CONFIRMAR sea false.
+   - Solo se muestran los datos que están en la ficha de respaldo; si un dato
+     no se conoce, el campo queda vacío y no aparece en la página.
+   - fotos: ref:true = foto referencial de un elemento (no es de esa sala).
+   - abrir:[dx,dy] = mueve el punto en el mapa para separar salas de la misma zona
+     (se dibuja una línea fina hasta su ubicación real).
+   ===================================================================== */
+const MOSTRAR_SIN_CONFIRMAR = true;
+
+const TIPOS = {
+  multi:  { nombre: 'Sala Multisensorial',        color: '#08ACF2' },
+  movil:  { nombre: 'Sala Multisensorial móvil',  color: '#10A37F' },
+  inmers: { nombre: 'Sala Inmersiva',             color: '#6D5BD0' },
+  calma:  { nombre: 'Sala de Calma',              color: '#0B2A7E' }
+};
+
+const SALAS = [
+  { id:'jacaranda', confirmado:true, nombre:'Escuela Especial Jacaranda', institucion:'Escuela especial',
+    comuna:'Pica', region:'Región de Tarapacá', lat:-20.49, lon:-69.33, tipo:'movil',
+    cuando:'Septiembre de 2026', publico:'', profesionales:'',
+    destacados:['Carro multisensorial móvil Sensory Go'],
+    elementos:['Carro multisensorial móvil Sensory Go','Instalación y capacitación'],
+    fotos:[{src:'fotos/jacaranda-1.jpg', ref:true, entera:true}] },
+
+  { id:'mejillones', confirmado:true, nombre:'Museo Municipal de Mejillones', institucion:'Museo',
+    comuna:'Mejillones', region:'Región de Antofagasta', lat:-23.10, lon:-70.45, tipo:'inmers',
+    cuando:'2024', publico:'', profesionales:'',
+    destacados:[], elementos:[],
+    fotos:[{src:'fotos/mejillones-1.jpg', ref:true}] },
+
+  { id:'anku', confirmado:true, nombre:'Fundación Neurológica Anku Chile', institucion:'Fundación neurológica',
+    comuna:'Antofagasta', region:'Región de Antofagasta', lat:-23.65, lon:-70.40, tipo:'multi', abrir:[44,-6],
+    cuando:'Septiembre de 2026', publico:'', profesionales:'',
+    destacados:['Sistema SHX Compact con sensor de proximidad','Rincón Luminea','Piscina vibroacústica Luminea','Puff y cojín vibroacústicos','Proyector de estrellas','Luz ultravioleta y material UV','Aromaterapia'],
+    elementos:['Sistema SHX Compact','SHX Proximity','Rincón Luminea','Línea LED Luminea para techo','Piscina vibroacústica Luminea','Puff transformable vibroacústico','Cojín vibroacústico','Amplificador vibroacústico','Botonera Button 6','Proyector de estrellas SHX','Foco de luz UV LED SHX','Kit de material UV','Ventilador SHX','2 espejos rectos grandes','Kit de bola de espejos mediana','Kit de iniciación de aromaterapia','Difusor de aromaterapia'],
+    fotos:[{src:'fotos/anku-1.jpg'},{src:'fotos/anku-2.jpg'},{src:'fotos/anku-3.jpg'}] },
+
+  { id:'rayito', confirmado:true, nombre:'Escuela Especial C.T.I. Rayito de Sol', institucion:'Escuela especial',
+    comuna:'Antofagasta', region:'Región de Antofagasta', lat:-23.65, lon:-70.40, tipo:'multi', abrir:[44,20],
+    cuando:'Septiembre de 2026', publico:'', profesionales:'',
+    destacados:['Proyección interactiva SHX con kit de voz','Rincón Luminea','Piscina vibroacústica Luminea','Puff y cojín vibroacústicos','Cubo sensorial','Proyector de estrellas','Luz ultravioleta y material UV'],
+    elementos:['Sistema SHX Compact','SHX Proximity','Kit de voz SHX','Rincón Luminea','Línea LED Luminea para techo','Piscina vibroacústica Luminea','Puff transformable vibroacústico','Cojín vibroacústico','Amplificador vibroacústico','Botonera Button 1','Botonera Button 6','Cubo sensorial','Proyector de estrellas SHX','Focos de luz UV LED SHX','Kit de material UV','Ventilador SHX','2 espejos rectos grandes','Kit de aromaterapia','Difusor de aromaterapia','Instalación, transporte y capacitación'],
+    fotos:[{src:'fotos/rayito-1.jpg'},{src:'fotos/rayito-2.jpg'},{src:'fotos/rayito-3.jpg'},{src:'fotos/rayito-4.jpg'},{src:'fotos/rayito-5.jpg'},{src:'fotos/rayito-6.jpg'},{src:'fotos/rayito-7.jpg'}] },
+
+  { id:'freirina', confirmado:true, estado:'Próxima apertura',
+    nombre:'Oficina de Discapacidad · I. Municipalidad de Freirina', institucion:'Oficina municipal de discapacidad',
+    comuna:'Freirina', region:'Región de Atacama', lat:-28.5066, lon:-71.0752, tipo:'calma',
+    cuando:'', publico:'', profesionales:'',
+    destacados:['Rincón Luminea con tablet','Puff','Kit vibroacústico','Cojín vibroacústico'],
+    elementos:['Rincón Luminea con tablet','Puff','Kit vibroacústico','Cojín vibroacústico'],
+    fotos:[{src:'fotos/freirina-1.jpg', ref:true}] },
+
+  { id:'robertodelrio', confirmado:true, nombre:'Hospital de Niños Dr. Roberto del Río · Unidad URACI', institucion:'Hospital pediátrico',
+    comuna:'Independencia', region:'Región Metropolitana', lat:-33.414, lon:-70.665, tipo:'multi', abrir:[50,-28],
+    cuando:'Octubre de 2026', publico:'Niños y niñas (hospital pediátrico)', profesionales:'',
+    destacados:['Sistema SHX Compact con sensor de proximidad','Comunicador con control ocular','Sensory Cube','Línea LED de techo','Proyector de estrellas','Cojín vibroacústico'],
+    elementos:['Sistema SHX Compact','SHX Proximity','Comunicador con control ocular','Línea LED Luminea para techo (5 m)','Proyector de estrellas SHX','Espejo grande recto','Sensory Cube','Cojín vibroacústico','Instalación, transporte y capacitación'],
+    nota:'Instalación el 5 y 6 de octubre de 2026; capacitación el 14 y 19 de octubre de 2026.',
+    fotos:[{src:'fotos/robertodelrio-1.jpg', ref:true},{src:'fotos/robertodelrio-2.jpg', ref:true}] },
+
+  { id:'amapolas', confirmado:true, nombre:'Escuela Diferencial D-92 Amapolas', institucion:'Escuela diferencial',
+    comuna:'Ñuñoa', region:'Región Metropolitana', lat:-33.456, lon:-70.598, tipo:'multi', abrir:[52,0],
+    cuando:'Junio de 2026', publico:'Estudiantes de la escuela', profesionales:'',
+    destacados:['Sistema SHX con tablet, sensor de proximidad y kit de voz','Tubo de burbujas y fibra óptica Luminea','Puff transformable vibroacústico','Luz ultravioleta y material UV','Proyector de estrellas'],
+    elementos:['SHX Device','Tablet SHX Luminea','SHX Proximity','Kit de voz SHX','Tubo Luminea','Fuente de luz Luminea para fibra óptica','Línea LED Luminea de 5 m','Puff transformable vibroacústico','Foco de luz UV LED SHX','Bolsa de material ultravioleta','Botonera Button 6','Proyector espacial de estrellas','Instalación, transporte y capacitación'],
+    nota:'En el video de la sala se explica que la luz ultravioleta apoya a estudiantes con discapacidad visual o ceguera cortical visual, y que la sala tiene un espacio sin estímulos para quien se fatiga.',
+    video:{texto:'Ver video de la sala', url:'https://opencluster-tech.github.io/propuestas/salas-general/ver/?v=orv3mD-avH4'},
+    fotos:[{src:'fotos/amapolas-1.jpg', ref:true},{src:'fotos/amapolas-2.jpg', ref:true}] },
+
+  { id:'meds', confirmado:true, nombre:'Clínica Meds · Terapia Ocupacional Pediátrica', institucion:'Clínica',
+    comuna:'La Florida', region:'Región Metropolitana', lat:-33.520, lon:-70.595, tipo:'multi', abrir:[50,28],
+    cuando:'Diciembre de 2025', publico:'Niños y niñas del área de Terapia Ocupacional Pediátrica', profesionales:'Terapia ocupacional',
+    destacados:['Rincón Luminea','Puff transformable','Proyector de estrellas','Aromaterapia'],
+    elementos:['Rincón Luminea','Puff transformable','Amplificador vibroacústico','Proyector de estrellas SHX','Kit de iniciación de aromaterapia','Difusor de aromaterapia'],
+    fotos:[{src:'fotos/meds-1.jpg'}] },
+
+  { id:'hellenkeller', confirmado:true, estado:'Próxima apertura',
+    nombre:'Escuela Hellen Keller', institucion:'Escuela municipal (Corporación Municipal de Desarrollo Social de Ñuñoa)',
+    comuna:'Ñuñoa', region:'Región Metropolitana', lat:-33.4569, lon:-70.5979, tipo:'multi', abrir:[92,-16],
+    cuando:'', publico:'', profesionales:'', origen:'Licitación pública 1224957-71-LE26',
+    destacados:['Sistema SHX Compact','Rincón Luminea'],
+    elementos:['Sistema SHX Compact','Rincón Luminea'],
+    fotos:[{src:'fotos/hellenkeller-1.jpg', ref:true}] },
+
+  { id:'aurora', confirmado:true, estado:'Próxima apertura',
+    nombre:'Escuela Aurora de Chile', institucion:'Escuela municipal (Corporación Municipal de Desarrollo Social de Ñuñoa)',
+    comuna:'Ñuñoa', region:'Región Metropolitana', lat:-33.4569, lon:-70.5979, tipo:'multi', abrir:[92,16],
+    cuando:'', publico:'', profesionales:'', origen:'Licitación pública 1224957-71-LE26',
+    destacados:['Sistema SHX Compact','Rincón Luminea','Piso de tatami'],
+    elementos:['Sistema SHX Compact','Rincón Luminea','Adecuación del espacio: piso de tatami, pintura y cortinas blackout'],
+    fotos:[{src:'fotos/aurora-1.jpg', ref:true}] },
+
+  { id:'teleton', confirmado:true, nombre:"Centro Teletón O'Higgins", institucion:'Centro de rehabilitación',
+    comuna:'Rancagua', region:"Región de O'Higgins", lat:-34.170, lon:-70.744, tipo:'multi',
+    cuando:'2025',
+    publico:'Niños, niñas y jóvenes con trastorno motor: desde retraso del desarrollo psicomotor o prematurez hasta parálisis cerebral, síndromes genéticos y alteraciones neuromusculares',
+    profesionales:'Kinesiología, terapia ocupacional y fonoaudiología',
+    destacados:['Sistema SHX Compact','Rincón Luminea','Piscina vibroacústica Luminea','Sensory Feet','Proyector de estrellas','Acolchado de pared'],
+    elementos:['Sistema SHX Compact','Rincón Luminea','Línea LED Luminea para techo (5 m)','Piscina vibroacústica Luminea','Proyector de estrellas SHX','Ventilador SHX','Sensory Feet','Computador todo en uno','Telón','2 espejos rectos grandes','Kit de bola de espejos mediana','Acolchado de pared','Mesa y sillas','Kit de iniciación de aromaterapia','Difusor de aromaterapia','Elementos para encajar, enhebrar y unir','Elementos de percepción táctil'],
+    video:{texto:'Ver video en Instagram', url:'https://www.instagram.com/p/DZgW3ypDKcm/'},
+    fotos:[{src:'fotos/teleton-1.jpg', ref:true},{src:'fotos/teleton-2.jpg', ref:true}] },
+
+  { id:'curico', confirmado:true, nombre:'I. Municipalidad de Curicó · Salud', institucion:'Salud municipal',
+    comuna:'Curicó', region:'Región del Maule', lat:-34.985, lon:-71.239, tipo:'multi',
+    cuando:'2025', publico:'', profesionales:'',
+    destacados:['Sistema SHX Compact','Proyector de estrellas'],
+    elementos:['Sistema SHX Compact','Proyector de estrellas SHX'],
+    nota:'La sala se está ampliando: viene la segunda etapa del espacio multisensorial.',
+    fotos:[{src:'fotos/curico-1.jpg', ref:true}] },
+
+  { id:'coronel', confirmado:true, estado:'Próxima apertura',
+    nombre:'Oficina de Discapacidad · I. Municipalidad de Coronel', institucion:'Oficina municipal de discapacidad',
+    comuna:'Coronel', region:'Región del Biobío', lat:-37.0167, lon:-73.1333, tipo:'multi', abrir:[34,-10],
+    cuando:'Instalación prevista para el verano de 2027', publico:'', profesionales:'', origen:'Licitación pública 2760-135-LE26',
+    destacados:['Sistema SHX Compact con sensor de proximidad','Piscina Luminea vibroacústica','Rincón Luminea'],
+    elementos:['Sistema SHX Compact','SHX Proximity','Botonera Button 6','Piscina Luminea vibroacústica','Rincón Luminea'],
+    fotos:[{src:'fotos/coronel-1.jpg', ref:true}] },
+
+  { id:'losalamos', confirmado:true, nombre:'Sala TEA · Departamento de Salud de Los Álamos', institucion:'Salud municipal',
+    comuna:'Los Álamos', region:'Región del Biobío', lat:-37.628, lon:-73.464, tipo:'multi',
+    cuando:'2025', publico:'', profesionales:'',
+    destacados:['Ducha Luminea','Puff y cojín vibroacústicos','Suelo sensorial de losetas de gel','Luz ultravioleta y material UV','Proyector de estrellas'],
+    elementos:['Ducha Luminea','Línea LED Luminea de 5 m','Puff vibroacústico','Cojín vibroacústico','Amplificador vibroacústico','Botonera Button 6','Proyector de estrellas SHX','Foco de luz UV LED','Bolsa de material ultravioleta','Espejo grande recto','Suelo sensorial de losetas de gel','Alfombra jardín soleado','Kit de aromaterapia','Difusor de aromaterapia'],
+    fotos:[{src:'fotos/losalamos-1.jpg', ref:true}] },
+
+  { id:'curacautin', confirmado:true, nombre:'Escuela Volcanes', institucion:'Escuela especial municipal',
+    comuna:'Curacautín', region:'Región de La Araucanía', lat:-38.44, lon:-71.89, tipo:'multi',
+    cuando:'2022', publico:'', profesionales:'',
+    destacados:['Sistema SHX Compact con tablet','Rincón Luminea','Cama de agua vibroacústica','Puff transformable vibroacústico','Sensory Cube grande'],
+    elementos:['Sistema SHX Compact con tablet','Armario para SHX Compact','SHX Proximity','Amplificador vibroacústico','Sensory Cube grande','Línea LED Luminea para techo','Rincón Luminea (tubo de burbujas, fibras ópticas, espejo y piscina)','Puff transformable vibroacústico','Cama de agua vibroacústica con respaldo recto'],
+    fotos:[{src:'fotos/curacautin-1.jpg', ref:true}] },
+
+  { id:'fenton', confirmado:true, nombre:'CESFAM Thomas Fenton', institucion:'Centro de salud familiar',
+    comuna:'Punta Arenas', region:'Región de Magallanes', lat:-53.163, lon:-70.917, tipo:'multi',
+    cuando:'2024', publico:'Personas neurodivergentes; el profesional ajusta la sala en cada sesión', profesionales:'',
+    destacados:['Tubos de burbujas','Proyecciones','Control por tablet'],
+    elementos:[],
+    video:{texto:'Ver video de la sala', url:'https://opencluster-tech.github.io/propuestas/salas-general/ver/?f=fenton'},
+    fotos:[{src:'fotos/fenton-1.jpg', ref:true}] },
+
+  { id:'centrocomunalsur', confirmado:true, estado:'En instalación',
+    nombre:'Centro Comunal Sur · Corporación Municipal de Punta Arenas (CORMUPA)', institucion:'Centro de salud municipal (salud primaria)',
+    comuna:'Punta Arenas', region:'Región de Magallanes', lat:-53.16563, lon:-70.92879, tipo:'multi', abrir:[46,-14],
+    cuando:'Diciembre de 2026', publico:'', profesionales:'', origen:'Licitación pública 1237328-69-LE26',
+    destacados:['Sistema SHX con amplificador vibroacústico','Rincón Luminea','Piscina de bolas vibroacústica','Ducha Luminea','Sensory Step'],
+    elementos:['Sistema SHX con amplificador vibroacústico','Rincón Luminea (tubo de burbujas, fibra óptica y espejo)','Línea LED de techo','Puff vibroacústico','Piscina de bolas vibroacústica','Sensory Step','Sensory Cube','Control por proximidad','Kit de voz','Proyector de estrellas','Ducha Luminea','Foco y kit UV','Ventilador','Botonera de 6 botones','Conmutador de gran superficie'],
+    nota:'Edificio modular en el patio del Liceo María Behety, Arturo Prat 1875, Punta Arenas.',
+    fotos:[{src:'fotos/centrocomunalsur-1.jpg', ref:true}] }
+];
+
+/* ===================== MAPA (silueta simplificada) ===================== */
+const LAT0 = -17.2, LON0 = -76.2, KY = 30, KX = 30 * Math.cos(35 * Math.PI / 180);
+const P = (lat, lon) => [ (lon - LON0) * KX, (LAT0 - lat) * KY ];
+
+const CONTINENTE = [
+ [-17.5,-69.47],[-18.35,-70.38],[-18.48,-70.33],[-19.0,-70.28],[-19.6,-70.2],[-20.2,-70.15],[-20.8,-70.2],[-21.4,-70.08],[-22.1,-70.22],[-22.6,-70.28],[-23.0,-70.52],[-23.05,-70.62],[-23.45,-70.62],[-23.65,-70.42],[-24.2,-70.5],[-25.0,-70.45],[-25.4,-70.5],[-26.0,-70.65],[-26.35,-70.65],[-27.07,-70.85],[-27.7,-71.05],[-28.45,-71.22],[-29.3,-71.32],[-29.9,-71.33],[-30.25,-71.62],[-30.7,-71.7],[-31.5,-71.6],[-31.9,-71.52],[-32.5,-71.45],[-33.03,-71.65],[-33.6,-71.62],[-34.0,-71.85],[-34.4,-72.02],[-35.0,-72.2],[-35.33,-72.42],[-36.0,-72.78],[-36.5,-72.95],[-36.7,-73.12],[-37.0,-73.17],[-37.2,-73.55],[-37.6,-73.68],[-38.3,-73.5],[-39.0,-73.25],[-39.8,-73.4],[-40.6,-73.75],[-41.3,-73.85],[-41.8,-73.85],[-42.2,-74.15],[-42.9,-74.2],[-43.4,-74.1],[-43.9,-73.85],[-44.5,-74.4],[-45.3,-74.55],[-45.9,-75.1],[-46.6,-75.6],[-47.0,-74.6],[-47.6,-74.7],[-48.3,-75.4],[-49.2,-75.6],[-50.0,-75.4],[-50.8,-75.3],[-51.5,-75.0],[-52.3,-74.9],[-52.8,-74.2],[-53.2,-73.4],[-53.6,-72.5],[-53.9,-71.3],[-53.6,-70.95],[-53.15,-70.9],[-52.85,-70.55],[-52.6,-69.6],[-52.4,-68.45],
+ [-52.15,-69.5],[-52.0,-71.0],[-51.95,-72.0],[-51.2,-72.3],[-50.7,-73.2],[-50.0,-73.5],[-49.3,-73.0],[-48.6,-72.6],[-48.0,-72.4],[-47.2,-71.9],[-46.5,-71.7],[-45.8,-71.7],[-45.0,-71.6],[-44.4,-71.8],[-43.6,-71.8],[-43.0,-71.7],[-42.2,-71.75],[-41.3,-71.85],[-40.5,-71.8],[-39.6,-71.5],[-39.0,-71.2],[-38.2,-70.9],[-37.4,-71.15],[-36.6,-70.75],[-36.0,-70.5],[-35.2,-70.4],[-34.4,-70.1],[-33.4,-69.9],[-32.6,-70.1],[-31.8,-70.3],[-31.0,-70.4],[-30.2,-70.0],[-29.3,-69.85],[-28.5,-69.4],[-27.7,-68.9],[-27.0,-68.5],[-26.3,-68.5],[-25.4,-68.4],[-24.6,-68.4],[-24.0,-67.4],[-23.2,-67.15],[-22.85,-67.2],[-22.3,-67.9],[-21.6,-68.2],[-21.0,-68.5],[-20.4,-68.7],[-19.8,-68.6],[-19.2,-68.95],[-18.6,-69.05],[-18.0,-69.3]
+];
+const ISLAS = [
+ [[-52.6,-68.6],[-52.55,-69.4],[-52.75,-69.9],[-53.0,-70.3],[-53.35,-70.35],[-53.7,-70.0],[-53.9,-70.25],[-54.3,-70.9],[-54.6,-71.6],[-54.9,-71.2],[-55.1,-70.0],[-55.05,-68.9],[-54.9,-68.6]],
+ [[-55.0,-68.4],[-54.95,-67.3],[-55.25,-67.1],[-55.35,-68.2]],
+ [[-55.75,-67.6],[-55.7,-67.2],[-55.98,-67.27]]
+];
+/* Rótulos: [nombre, lat, lon, lado ('o' = oeste, 'e' = este), separación, ajuste vertical, ¿tiene sala?] */
+const CIUDADES = [
+  ['Arica',-18.48,-70.33,'o',8,0,false],
+  ['Iquique',-20.2,-70.15,'o',8,-4,false],
+  ['Pica',-20.49,-69.33,'e',16,0,true],
+  ['Mejillones',-23.10,-70.45,'o',16,0,true],
+  ['Antofagasta',-23.65,-70.42,'o',8,4,true],
+  ['Freirina',-28.5066,-71.0752,'o',16,0,true],
+  ['La Serena',-29.9,-71.33,'o',8,0,false],
+  ['Santiago',-33.45,-70.65,'o',8,0,true],
+  ['Rancagua',-34.17,-70.744,'o',16,2,true],
+  ['Curicó',-34.985,-71.239,'o',16,2,true],
+  ['Concepción',-36.8,-73.05,'o',8,-11,false],
+  ['Coronel',-37.0167,-73.1333,'o',8,-1,true],
+  ['Los Álamos',-37.628,-73.464,'e',16,2,true],
+  ['Curacautín',-38.44,-71.89,'e',16,2,true],
+  ['Puerto Montt',-41.47,-72.94,'o',8,0,false],
+  ['Coyhaique',-45.57,-72.07,'o',8,0,false],
+  ['Punta Arenas',-53.163,-70.917,'o',16,2,true]
+];
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const ruta = pts => 'M' + pts.map(([la, lo]) => P(la, lo).map(v => v.toFixed(1)).join(',')).join('L') + 'Z';
+
+const ICON = {
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+  per:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg>',
+  pro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>',
+  est:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  edi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  sala:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>',
+  mas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  atras:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  izq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  der:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>'
+};
+const tagEstado = s => s.estado ? '<span class="estado">' + s.estado + '</span>' : '';
+const cuandoTxt = s => s.estado ? (s.cuando ? s.estado + ' · ' + s.cuando.charAt(0).toLowerCase() + s.cuando.slice(1) : s.estado) : s.cuando;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const visibles = SALAS.filter(s => s.confirmado || MOSTRAR_SIN_CONFIRMAR);
+const svg = document.getElementById('svg');
+const mapa = document.getElementById('mapa');
+const tarjeta = document.getElementById('tarjeta');
+const ficha = document.getElementById('ficha');
+const lista = document.getElementById('lista');
+const esTactil = () => matchMedia('(hover: none)').matches || matchMedia('(max-width: 900px)').matches;
+
+function dibujarMapa() {
+  const t = el('text', { class:'oceano', transform:'translate(24,470) rotate(-90)', 'text-anchor':'middle' }, svg); t.textContent = 'OCÉANO PACÍFICO';
+  el('path', { class:'chile', d: ruta(CONTINENTE) }, svg);
+  ISLAS.forEach(i => el('path', { class:'chile', d: ruta(i) }, svg));
+  const capaGuias = el('g', {}, svg), capaPuntos = el('g', {}, svg), capaRotulos = el('g', { 'pointer-events':'none' }, svg);
+  CIUDADES.forEach(([n, la, lo, lado, sep, dy, sala]) => {
+    const [x, y] = P(la, lo);
+    const tx = el('text', { class:'ciudad' + (sala ? ' con-sala' : ''), x:(lado === 'e' ? x + sep : x - sep).toFixed(1), y:(y + 3.5 + dy).toFixed(1), 'text-anchor': lado === 'e' ? 'start' : 'end' }, capaRotulos); tx.textContent = n;
+  });
+  visibles.forEach(s => {
+    const [rx, ry] = P(s.lat, s.lon);
+    const [dx, dy] = s.abrir || [0, 0];
+    const x = rx + dx, y = ry + dy;
+    if (dx || dy) {
+      el('line', { class:'guia', x1:rx, y1:ry, x2:x, y2:y }, capaGuias);
+      el('circle', { class:'real', cx:rx, cy:ry, r:2.4 }, capaGuias);
+    }
+    const g = el('g', { class:'punto' + (s.estado ? ' proximo' : ''), tabindex:'0', role:'button', 'aria-label': s.nombre + ', ' + TIPOS[s.tipo].nombre, 'data-id': s.id, style:'color:' + TIPOS[s.tipo].color }, capaPuntos);
+    el('circle', { class:'halo', cx:x, cy:y, r:13 }, g);
+    el('circle', { class:'nucleo', cx:x, cy:y, r:7.5 }, g);
+    el('circle', { class:'toque', cx:x, cy:y, r:20 }, g);
+    s._g = g;
+    g.addEventListener('mouseenter', () => { if (!esTactil()) mostrarTarjeta(s); });
+    g.addEventListener('mouseleave', () => { if (!esTactil()) programarCierre(); });
+    g.addEventListener('focus', () => { if (!esTactil()) mostrarTarjeta(s); });
+    g.addEventListener('click', e => { e.stopPropagation(); if (esTactil()) mostrarTarjeta(s); else abrirFicha(s); });
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirFicha(s); } });
+  });
+}
+
+/* ---------- tarjeta que se expande ---------- */
+let timerAbrir = null, timerCerrar = null, actual = null;
+function datosCortos(s) {
+  const d = [];
+  if (cuandoTxt(s)) d.push([ICON.cal, cuandoTxt(s)]);
+  if (s.publico) d.push([ICON.per, s.publico]);
+  if (s.profesionales) d.push([ICON.pro, s.profesionales]);
+  if (s.destacados.length) d.push([ICON.est, s.destacados.slice(0, 3).join(' · ')]);
+  return d.map(([i, t]) => '<li>' + i + '<span>' + esc(t) + '</span></li>').join('');
+}
+function pieFoto(f, s) { return f.ref ? 'Foto referencial' : esc(s.nombre); }
+function mostrarTarjeta(s) {
+  clearTimeout(timerCerrar); clearTimeout(timerAbrir);
+  marcar(s);
+  const f = s.fotos[0], tp = TIPOS[s.tipo];
+  tarjeta.innerHTML =
+    '<button class="t-cerrar" type="button" aria-label="Cerrar">' + ICON.x + '</button>' +
+    '<div class="t-cab"><span class="t-tipo" style="color:' + tp.color + '"><i></i>' + tp.nombre + '</span>' + tagEstado(s) +
+    '<h3>' + esc(s.nombre) + '</h3><div class="t-lugar">' + esc(s.comuna + ', ' + s.region) + '</div></div>' +
+    '<div class="t-mas">' +
+      (f ? '<figure class="t-foto"><img src="' + f.src + '" alt=""><figcaption>' + pieFoto(f, s) + '</figcaption></figure>' : '') +
+      '<ul class="t-datos">' + datosCortos(s) + '</ul>' +
+      '<button class="t-btn" type="button">Ver ficha completa ' + ICON.mas + '</button>' +
+    '</div>';
+  tarjeta.querySelector('.t-btn').onclick = e => { e.stopPropagation(); abrirFicha(s); };
+  tarjeta.querySelector('.t-cerrar').onclick = e => { e.stopPropagation(); cerrarTarjeta(); };
+  tarjeta.classList.remove('abierta');
+  if (!esTactil()) {
+    const r = s._g.querySelector('.nucleo').getBoundingClientRect(), m = mapa.getBoundingClientRect();
+    let left = r.right - m.left + 12, top = r.top - m.top - 18;
+    const anchoPagina = document.documentElement.clientWidth;
+    if (m.left + left + 300 > anchoPagina - 8) left = r.left - m.left - 312;
+    const alto = 430, abajo = window.innerHeight - (r.top) ;
+    if (abajo < alto) top = Math.max(r.top - m.top - (alto - abajo) - 10, r.top - m.top - alto + 30);
+    tarjeta.style.left = left + 'px'; tarjeta.style.top = top + 'px';
+  }
+  tarjeta.classList.add('ver');
+  timerAbrir = setTimeout(() => tarjeta.classList.add('abierta'), esTactil() ? 0 : 260);
+}
+function programarCierre() { timerCerrar = setTimeout(cerrarTarjeta, 220); }
+function cerrarTarjeta() { clearTimeout(timerAbrir); tarjeta.classList.remove('ver', 'abierta'); marcar(fichaActual); }
+tarjeta.addEventListener('mouseenter', () => clearTimeout(timerCerrar));
+tarjeta.addEventListener('mouseleave', () => { if (!esTactil()) programarCierre(); });
+document.addEventListener('click', e => { if (!tarjeta.contains(e.target)) cerrarTarjeta(); });
+
+function marcar(s) {
+  visibles.forEach(v => { v._g.classList.toggle('activo', v === s); if (v._fila) v._fila.classList.toggle('activo', v === s); });
+}
+
+/* ---------- lista y cifras ---------- */
+function armarLista() {
+  const regiones = new Set(visibles.map(s => s.region));
+  const cifras = [
+    [ICON.sala, visibles.filter(s => !s.estado).length, 'salas<br>funcionando'],
+    ...(visibles.some(s => s.estado) ? [[ICON.cal, visibles.filter(s => s.estado).length, 'en instalación o<br>próxima apertura']] : []),
+    [ICON.map, regiones.size, 'regiones<br>de Chile'],
+    [ICON.edi, new Set(visibles.map(s => s.institucion.split(' ')[0])).size, 'tipos de<br>institución']
+  ];
+  document.getElementById('cifras').innerHTML = cifras.map(([i, n, t]) => '<div class="cifra">' + i + '<b>' + n + '</b><span>' + t + '</span></div>').join('');
+  document.getElementById('leyenda').innerHTML = Object.keys(TIPOS).filter(k => visibles.some(s => s.tipo === k))
+    .map(k => '<span><i style="background:' + TIPOS[k].color + '"></i>' + TIPOS[k].nombre + '</span>').join('') +
+    (visibles.some(s => s.estado) ? '<span><i class="hueco"></i>En instalación o próxima apertura</span>' : '');
+
+  lista.innerHTML = '<h2>Recorre las salas de norte a sur</h2>';
+  const zonas = [['Norte', s => s.lat > -27], ['Centro', s => s.lat <= -27 && s.lat > -36], ['Sur', s => s.lat <= -36 && s.lat > -46], ['Austral', s => s.lat <= -46]];
+  zonas.forEach(([z, f]) => {
+    const g = visibles.filter(f); if (!g.length) return;
+    const h = document.createElement('div'); h.className = 'grupo'; h.textContent = 'Zona ' + z; lista.appendChild(h);
+    const c = document.createElement('div'); c.className = 'filas'; lista.appendChild(c);
+    g.forEach(s => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'fila';
+      b.innerHTML = '<img src="' + s.fotos[0].src + '" alt="" loading="lazy"><span><span class="ft" style="color:' + TIPOS[s.tipo].color + '">' + TIPOS[s.tipo].nombre + '</span>' + tagEstado(s) + '<b>' + esc(s.nombre) + '</b><small>' + esc(s.comuna + ' · ' + s.region.replace('Región de ', '').replace('Región del ', '').replace('Región ', '')) + (s.cuando && !s.estado ? ' · ' + esc(s.cuando) : '') + '</small></span>';
+      b.addEventListener('mouseenter', () => marcar(s));
+      b.addEventListener('mouseleave', () => marcar(fichaActual));
+      b.addEventListener('click', () => abrirFicha(s));
+      s._fila = b; c.appendChild(b);
+    });
+  });
+}
+
+/* ---------- ficha completa ---------- */
+let fichaActual = null;
+function abrirFicha(s) {
+  cerrarTarjeta();
+  fichaActual = s; marcar(s);
+  const tp = TIPOS[s.tipo], i = visibles.indexOf(s);
+  const datos = [
+    [ICON.sala, 'Tipo de sala', tp.nombre],
+    [ICON.edi, 'Institución', s.institucion],
+    [ICON.cal, s.estado ? 'Estado' : 'Desde', cuandoTxt(s)],
+    [ICON.edi, 'Origen', s.origen],
+    [ICON.per, 'A quién atiende', s.publico],
+    [ICON.pro, 'Profesionales', s.profesionales]
+  ].filter(d => d[2]);
+  ficha.innerHTML =
+    '<div class="f-barra"><button class="f-atras" type="button">' + ICON.atras + 'Todas las salas</button>' +
+    '<div class="f-pasos"><button type="button" data-p="-1" aria-label="Sala anterior">' + ICON.izq + '</button><button type="button" data-p="1" aria-label="Sala siguiente">' + ICON.der + '</button></div></div>' +
+    '<div class="f-cuerpo">' +
+      '<span class="t-tipo" style="color:' + tp.color + '"><i></i>' + tp.nombre + '</span>' + tagEstado(s) +
+      '<h2>' + esc(s.nombre) + '</h2>' +
+      '<div class="f-lugar">' + ICON.pin + esc(s.comuna + ', ' + s.region) + '</div>' +
+      '<div class="galeria"><figure class="g-grande"><img id="g-img"' + (s.fotos[0].entera ? ' class="entera"' : '') + ' src="' + s.fotos[0].src + '" alt=""><figcaption id="g-pie">' + pieFoto(s.fotos[0], s) + '</figcaption></figure>' +
+      (s.fotos.length > 1 ? '<div class="g-minis">' + s.fotos.map((f, k) => '<button type="button" data-k="' + k + '"' + (k ? '' : ' class="sel"') + '><img src="' + f.src + '" alt="" loading="lazy"></button>').join('') + '</div>' : '') +
+      '</div>' +
+      '<div class="f-datos">' + datos.map(([ic, k, v]) => '<div class="dato">' + ic + '<div><small>' + k + '</small><span>' + esc(v) + '</span></div></div>').join('') + '</div>' +
+      (s.nota ? '<p class="nota">' + esc(s.nota) + '</p>' : '') +
+      (s.elementos.length ? '<h3 class="f-sec">Elementos de la sala</h3><ul class="chips">' + s.elementos.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>'
+        : (s.destacados.length ? '<h3 class="f-sec">Elementos destacados</h3><ul class="chips">' + s.destacados.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>' : '')) +
+      (s.video ? '<a class="video" href="' + s.video.url + '" target="_blank" rel="noopener">' + ICON.play + esc(s.video.texto) + '</a>' : '') +
+    '</div>';
+  ficha.querySelector('.f-atras').onclick = cerrarFicha;
+  ficha.querySelectorAll('.f-pasos button').forEach(b => b.onclick = () => abrirFicha(visibles[(i + Number(b.dataset.p) + visibles.length) % visibles.length]));
+  ficha.querySelectorAll('.g-minis button').forEach(b => b.onclick = () => {
+    const f = s.fotos[Number(b.dataset.k)];
+    document.getElementById('g-img').src = f.src; document.getElementById('g-pie').innerHTML = pieFoto(f, s);
+    ficha.querySelectorAll('.g-minis button').forEach(x => x.classList.toggle('sel', x === b));
+  });
+  lista.style.display = 'none'; ficha.classList.add('ver');
+  if (!esTactil()) { const top = ficha.getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top, behavior:'smooth' }); }
+  else ficha.scrollTop = 0;
+}
+function cerrarFicha() { fichaActual = null; marcar(null); ficha.classList.remove('ver'); lista.style.display = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarTarjeta(); if (fichaActual) cerrarFicha(); } });
+
+/* ---------- Volver al documento ---------- */
+document.getElementById('volver').addEventListener('click', function () {
+  const antes = location.href;
+  if (history.length > 1) history.back(); else { try { window.close(); } catch (e) {} }
+  setTimeout(function () { if (location.href === antes) document.getElementById('aviso').style.display = 'block'; }, 600);
+});
+
+dibujarMapa();
+armarLista();
+/* para revisar: ?sala=<id> abre la ficha · ?tarjeta=<id> muestra la tarjeta expandida */
+(function () {
+  const q = new URLSearchParams(location.search);
+  const a = visibles.find(s => s.id === q.get('sala')); if (a) abrirFicha(a);
+  const t = visibles.find(s => s.id === q.get('tarjeta')); if (t) setTimeout(() => { mostrarTarjeta(t); tarjeta.classList.add('abierta'); }, 50);
+})();
+</script>
+</body>
+</html>
