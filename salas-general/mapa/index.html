@@ -126,6 +126,51 @@ body.solo .cab,body.solo .mapa,body.solo .lista,body.solo .aviso{display:none!im
 .video{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--sky);color:#fff;text-decoration:none;font:700 14px Montserrat,sans-serif;padding:9px 18px 9px 12px;border-radius:999px}
 .video svg{width:20px;height:20px}
 
+/* galería con flechas */
+.g-marco{position:relative;border-radius:12px;overflow:hidden;background:#0B1A3F}
+.g-marco img{display:block;width:100%;height:280px;object-fit:cover}
+.g-marco img.entera{object-fit:contain}
+.g-flecha{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.g-flecha svg{width:18px;height:18px}
+.g-flecha.izq{left:10px}.g-flecha.der{right:10px}
+.g-cuenta{position:absolute;right:10px;bottom:10px;background:rgba(0,26,96,.82);color:#fff;font:700 12px Manrope,sans-serif;padding:3px 9px;border-radius:999px}
+.g-pie{font-size:12px;color:var(--mut);margin-top:5px}
+
+/* videos */
+.f-videos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.vbtn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font:700 13.5px Montserrat,sans-serif;padding:8px 16px 8px 10px;border-radius:999px;background:var(--sky);color:#fff}
+.vbtn svg{width:20px;height:20px;flex:none}
+.vbtn.prod{background:#fff;color:var(--navy);border:1.5px solid var(--sky)}
+.vbtn.todos{background:var(--wash);color:var(--navy);border:1.5px solid var(--line)}
+.vbtn small{font:600 11.5px Manrope,sans-serif;opacity:.85}
+
+/* elementos con imagen */
+.f-sec small{font:500 12px Manrope,sans-serif;color:var(--mut);margin-left:6px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.elem{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.elem img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+.elem span{padding:6px 8px 8px;font:600 12px/1.25 Manrope,sans-serif;color:var(--navy)}
+.chips.resto{margin-top:10px}
+.chips.resto li{background:var(--wash);border:1px solid var(--line);font-size:12.5px;padding:4px 11px}
+
+/* visor de video */
+.visor{position:fixed;inset:0;z-index:60;background:rgba(0,10,40,.86);display:none;align-items:center;justify-content:center;padding:16px}
+.visor.ver{display:flex}
+.v-caja{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%}
+.v-caja iframe,.v-caja video{display:block;border:0;border-radius:10px;background:#000}
+.v-caja .ancho{width:min(960px,92vw,calc((100vh - 120px) * 16 / 9));aspect-ratio:16/9}
+.v-caja .alto{height:min(760px,calc(100vh - 110px));aspect-ratio:9/16;max-width:92vw}
+.v-caja .ig{width:min(420px,92vw);height:min(760px,calc(100vh - 110px));background:#fff}
+.v-tit{color:#fff;font:700 14px Montserrat,sans-serif;text-align:center}
+.v-cerrar{position:absolute;top:-6px;right:-6px;transform:translate(50%,-50%);width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.v-cerrar svg{width:18px;height:18px}
+
+/* ficha sola (desde el PDF): tarjeta compacta y centrada */
+body.solo{min-height:100vh;display:flex;flex-direction:column}
+body.solo .cuerpo{flex:1;display:flex;align-items:center;justify-content:center;width:100%;max-width:none;padding:24px 16px}
+body.solo .lado{width:100%;max-width:780px}
+body.solo .ficha{box-shadow:0 14px 40px rgba(0,26,96,.12)}
+
 /* celular y tablet: apilado */
 @media (max-width:900px){
   .cab{padding:18px 16px 4px}
@@ -140,6 +185,14 @@ body.solo .cab,body.solo .mapa,body.solo .lista,body.solo .aviso{display:none!im
   .ficha.ver{position:fixed;inset:0;z-index:40;border-radius:0;border:0;overflow-y:auto}
   .f-barra{position:sticky;top:0;background:#fff;z-index:1}
   .volver{font-size:14px;padding:8px 14px 8px 10px}.volver svg{width:22px;height:22px}.logo{height:24px}
+  .g-marco img{height:240px}
+  .prods{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .v-cerrar{top:0;right:0;transform:none}
+  .v-caja{padding-top:44px}
+  /* ficha sola en celular: a lo ancho, sin tapar «Volver al documento» */
+  body.solo .cuerpo{display:block;padding:10px}
+  body.solo .ficha.ver{position:static;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  body.solo .f-barra{position:static}
 }
 </style>
 </head>
@@ -168,6 +221,7 @@ body.solo .cab,body.solo .mapa,body.solo .lista,body.solo .aviso{display:none!im
     <article class="ficha" id="ficha" aria-live="polite"></article>
   </section>
 </main>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Video"></div>
 
 <script>
 /* =====================================================================
@@ -194,7 +248,8 @@ const SALAS = [
     cuando:'Septiembre de 2026', publico:'', profesionales:'',
     destacados:['Carro multisensorial móvil Sensory Go'],
     elementos:['Carro multisensorial móvil Sensory Go','Instalación y capacitación'],
-    fotos:[{src:'fotos/jacaranda-1.jpg', ref:true, entera:true}] },
+    videos:[{tipo:'mp4', src:'../videos/sensory-go-jacaranda-pica.mp4'}],
+    fotos:[{src:'fotos/jacaranda-2.jpg', video:true},{src:'fotos/jacaranda-3.jpg', video:true},{src:'fotos/jacaranda-4.jpg', video:true},{src:'fotos/jacaranda-1.jpg', ref:true, entera:true}] },
 
   { id:'mejillones', confirmado:true, nombre:'Museo Municipal de Mejillones', institucion:'Museo',
     comuna:'Mejillones', region:'Región de Antofagasta', lat:-23.10, lon:-70.45, tipo:'inmers',
@@ -207,14 +262,14 @@ const SALAS = [
     cuando:'Septiembre de 2026', publico:'', profesionales:'',
     destacados:['Sistema SHX Compact con sensor de proximidad','Rincón Luminea','Piscina vibroacústica Luminea','Puff y cojín vibroacústicos','Proyector de estrellas','Luz ultravioleta y material UV','Aromaterapia'],
     elementos:['Sistema SHX Compact','SHX Proximity','Rincón Luminea','Línea LED Luminea para techo','Piscina vibroacústica Luminea','Puff transformable vibroacústico','Cojín vibroacústico','Amplificador vibroacústico','Botonera Button 6','Proyector de estrellas SHX','Foco de luz UV LED SHX','Kit de material UV','Ventilador SHX','2 espejos rectos grandes','Kit de bola de espejos mediana','Kit de iniciación de aromaterapia','Difusor de aromaterapia'],
-    fotos:[{src:'fotos/anku-1.jpg'},{src:'fotos/anku-2.jpg'},{src:'fotos/anku-3.jpg'}] },
+    fotos:[{src:'fotos/anku-1.jpg'},{src:'fotos/anku-2.jpg'},{src:'fotos/anku-3.jpg'},{src:'fotos/anku-4.jpg'},{src:'fotos/anku-5.jpg'}] },
 
   { id:'rayito', confirmado:true, nombre:'Escuela Especial C.T.I. Rayito de Sol', institucion:'Escuela especial',
     comuna:'Antofagasta', region:'Región de Antofagasta', lat:-23.65, lon:-70.40, tipo:'multi', abrir:[44,20],
     cuando:'Septiembre de 2026', publico:'', profesionales:'',
     destacados:['Proyección interactiva SHX con kit de voz','Rincón Luminea','Piscina vibroacústica Luminea','Puff y cojín vibroacústicos','Cubo sensorial','Proyector de estrellas','Luz ultravioleta y material UV'],
     elementos:['Sistema SHX Compact','SHX Proximity','Kit de voz SHX','Rincón Luminea','Línea LED Luminea para techo','Piscina vibroacústica Luminea','Puff transformable vibroacústico','Cojín vibroacústico','Amplificador vibroacústico','Botonera Button 1','Botonera Button 6','Cubo sensorial','Proyector de estrellas SHX','Focos de luz UV LED SHX','Kit de material UV','Ventilador SHX','2 espejos rectos grandes','Kit de aromaterapia','Difusor de aromaterapia','Instalación, transporte y capacitación'],
-    fotos:[{src:'fotos/rayito-1.jpg'},{src:'fotos/rayito-2.jpg'},{src:'fotos/rayito-3.jpg'},{src:'fotos/rayito-4.jpg'},{src:'fotos/rayito-5.jpg'},{src:'fotos/rayito-6.jpg'},{src:'fotos/rayito-7.jpg'}] },
+    fotos:[{src:'fotos/rayito-1.jpg'},{src:'fotos/rayito-2.jpg'},{src:'fotos/rayito-3.jpg'},{src:'fotos/rayito-4.jpg'},{src:'fotos/rayito-5.jpg'},{src:'fotos/rayito-6.jpg'},{src:'fotos/rayito-7.jpg'},{src:'fotos/rayito-8.jpg'},{src:'fotos/rayito-9.jpg'},{src:'fotos/rayito-10.jpg'},{src:'fotos/rayito-11.jpg'}] },
 
   { id:'freirina', confirmado:true, estado:'Próxima apertura',
     nombre:'Oficina de Discapacidad · I. Municipalidad de Freirina', institucion:'Oficina municipal de discapacidad',
@@ -222,7 +277,7 @@ const SALAS = [
     cuando:'', publico:'', profesionales:'',
     destacados:['Rincón Luminea con tablet','Puff','Kit vibroacústico','Cojín vibroacústico'],
     elementos:['Rincón Luminea con tablet','Puff','Kit vibroacústico','Cojín vibroacústico'],
-    fotos:[{src:'fotos/freirina-1.jpg', ref:true}] },
+    fotos:[{src:'../SalasMultisensoriales_Recortadas/rincon-luminea.jpg', ref:true},{src:'fotos/freirina-1.jpg', ref:true}] },
 
   { id:'robertodelrio', confirmado:true, nombre:'Hospital de Niños Dr. Roberto del Río · Unidad URACI', institucion:'Hospital pediátrico',
     comuna:'Independencia', region:'Región Metropolitana', lat:-33.414, lon:-70.665, tipo:'multi', abrir:[50,-28],
@@ -238,15 +293,16 @@ const SALAS = [
     destacados:['Sistema SHX con tablet, sensor de proximidad y kit de voz','Tubo de burbujas y fibra óptica Luminea','Puff transformable vibroacústico','Luz ultravioleta y material UV','Proyector de estrellas'],
     elementos:['SHX Device','Tablet SHX Luminea','SHX Proximity','Kit de voz SHX','Tubo Luminea','Fuente de luz Luminea para fibra óptica','Línea LED Luminea de 5 m','Puff transformable vibroacústico','Foco de luz UV LED SHX','Bolsa de material ultravioleta','Botonera Button 6','Proyector espacial de estrellas','Instalación, transporte y capacitación'],
     nota:'En el video de la sala se explica que la luz ultravioleta apoya a estudiantes con discapacidad visual o ceguera cortical visual, y que la sala tiene un espacio sin estímulos para quien se fatiga.',
-    video:{texto:'Ver video de la sala', url:'https://opencluster-tech.github.io/propuestas/salas-general/ver/?v=orv3mD-avH4'},
-    fotos:[{src:'fotos/amapolas-1.jpg', ref:true},{src:'fotos/amapolas-2.jpg', ref:true}] },
+    videos:[{tipo:'yt', id:'orv3mD-avH4'}],
+    fotos:[{src:'fotos/amapolas-3.jpg'},{src:'fotos/amapolas-4.jpg', video:true},{src:'fotos/amapolas-5.jpg', video:true},{src:'fotos/amapolas-6.jpg', video:true},{src:'fotos/amapolas-1.jpg', ref:true},{src:'fotos/amapolas-2.jpg', ref:true}] },
 
   { id:'meds', confirmado:true, nombre:'Clínica Meds · Terapia Ocupacional Pediátrica', institucion:'Clínica',
     comuna:'La Florida', region:'Región Metropolitana', lat:-33.520, lon:-70.595, tipo:'multi', abrir:[50,28],
     cuando:'Diciembre de 2025', publico:'Niños y niñas del área de Terapia Ocupacional Pediátrica', profesionales:'Terapia ocupacional',
     destacados:['Rincón Luminea','Puff transformable','Proyector de estrellas','Aromaterapia'],
     elementos:['Rincón Luminea','Puff transformable','Amplificador vibroacústico','Proyector de estrellas SHX','Kit de iniciación de aromaterapia','Difusor de aromaterapia'],
-    fotos:[{src:'fotos/meds-1.jpg'}] },
+    videos:[{tipo:'drive', id:'1iaBBnH_QaNp7UqivCF60ILV2288Eyp5z'}],
+    fotos:[{src:'fotos/meds-1.jpg'},{src:'fotos/meds-2.jpg', video:true},{src:'fotos/meds-3.jpg', video:true},{src:'fotos/meds-4.jpg', video:true}] },
 
   { id:'hellenkeller', confirmado:true, estado:'Próxima apertura',
     nombre:'Escuela Hellen Keller', institucion:'Escuela municipal (Corporación Municipal de Desarrollo Social de Ñuñoa)',
@@ -254,7 +310,7 @@ const SALAS = [
     cuando:'', publico:'', profesionales:'', origen:'Licitación pública 1224957-71-LE26',
     destacados:['Sistema SHX Compact','Rincón Luminea'],
     elementos:['Sistema SHX Compact','Rincón Luminea'],
-    fotos:[{src:'fotos/hellenkeller-1.jpg', ref:true}] },
+    fotos:[{src:'fotos/hellenkeller-2.jpg', render:true},{src:'fotos/hellenkeller-3.jpg', render:true},{src:'fotos/hellenkeller-1.jpg', ref:true}] },
 
   { id:'aurora', confirmado:true, estado:'Próxima apertura',
     nombre:'Escuela Aurora de Chile', institucion:'Escuela municipal (Corporación Municipal de Desarrollo Social de Ñuñoa)',
@@ -262,7 +318,7 @@ const SALAS = [
     cuando:'', publico:'', profesionales:'', origen:'Licitación pública 1224957-71-LE26',
     destacados:['Sistema SHX Compact','Rincón Luminea','Piso de tatami'],
     elementos:['Sistema SHX Compact','Rincón Luminea','Adecuación del espacio: piso de tatami, pintura y cortinas blackout'],
-    fotos:[{src:'fotos/aurora-1.jpg', ref:true}] },
+    fotos:[{src:'fotos/aurora-2.jpg', render:true},{src:'fotos/aurora-3.jpg', render:true},{src:'fotos/aurora-1.jpg', ref:true}] },
 
   { id:'teleton', confirmado:true, nombre:"Centro Teletón O'Higgins", institucion:'Centro de rehabilitación',
     comuna:'Rancagua', region:"Región de O'Higgins", lat:-34.170, lon:-70.744, tipo:'multi',
@@ -271,8 +327,8 @@ const SALAS = [
     profesionales:'Kinesiología, terapia ocupacional y fonoaudiología',
     destacados:['Sistema SHX Compact','Rincón Luminea','Piscina vibroacústica Luminea','Sensory Feet','Proyector de estrellas','Acolchado de pared'],
     elementos:['Sistema SHX Compact','Rincón Luminea','Línea LED Luminea para techo (5 m)','Piscina vibroacústica Luminea','Proyector de estrellas SHX','Ventilador SHX','Sensory Feet','Computador todo en uno','Telón','2 espejos rectos grandes','Kit de bola de espejos mediana','Acolchado de pared','Mesa y sillas','Kit de iniciación de aromaterapia','Difusor de aromaterapia','Elementos para encajar, enhebrar y unir','Elementos de percepción táctil'],
-    video:{texto:'Ver video en Instagram', url:'https://www.instagram.com/p/DZgW3ypDKcm/'},
-    fotos:[{src:'fotos/teleton-1.jpg', ref:true},{src:'fotos/teleton-2.jpg', ref:true}] },
+    videos:[{tipo:'ig', id:'DZgW3ypDKcm'}],
+    fotos:[{src:'fotos/teleton-3.jpg', video:true},{src:'fotos/teleton-4.jpg', video:true},{src:'fotos/teleton-5.jpg', video:true},{src:'fotos/teleton-1.jpg', ref:true},{src:'fotos/teleton-2.jpg', ref:true}] },
 
   { id:'curico', confirmado:true, nombre:'I. Municipalidad de Curicó · Salud', institucion:'Salud municipal',
     comuna:'Curicó', region:'Región del Maule', lat:-34.985, lon:-71.239, tipo:'multi',
@@ -288,7 +344,7 @@ const SALAS = [
     cuando:'Instalación prevista para el verano de 2027', publico:'', profesionales:'', origen:'Licitación pública 2760-135-LE26',
     destacados:['Sistema SHX Compact con sensor de proximidad','Piscina Luminea vibroacústica','Rincón Luminea'],
     elementos:['Sistema SHX Compact','SHX Proximity','Botonera Button 6','Piscina Luminea vibroacústica','Rincón Luminea'],
-    fotos:[{src:'fotos/coronel-1.jpg', ref:true}] },
+    fotos:[{src:'fotos/coronel-2.jpg', render:true},{src:'fotos/coronel-3.jpg', render:true},{src:'fotos/coronel-1.jpg', ref:true}] },
 
   { id:'losalamos', confirmado:true, nombre:'Sala TEA · Departamento de Salud de Los Álamos', institucion:'Salud municipal',
     comuna:'Los Álamos', region:'Región del Biobío', lat:-37.628, lon:-73.464, tipo:'multi',
@@ -309,8 +365,8 @@ const SALAS = [
     cuando:'2024', publico:'Personas neurodivergentes; el profesional ajusta la sala en cada sesión', profesionales:'',
     destacados:['Tubos de burbujas','Proyecciones','Control por tablet'],
     elementos:[],
-    video:{texto:'Ver video de la sala', url:'https://opencluster-tech.github.io/propuestas/salas-general/ver/?f=fenton'},
-    fotos:[{src:'fotos/fenton-1.jpg', ref:true}] },
+    videos:[{tipo:'mp4', src:'../videos/cesfam-thomas-fenton.mp4'}],
+    fotos:[{src:'fotos/fenton-2.jpg', video:true},{src:'fotos/fenton-3.jpg', video:true},{src:'fotos/fenton-4.jpg', video:true},{src:'fotos/fenton-5.jpg', video:true},{src:'fotos/fenton-1.jpg', ref:true}] },
 
   { id:'centrocomunalsur', confirmado:true, estado:'En instalación',
     nombre:'Centro Comunal Sur · Corporación Municipal de Punta Arenas (CORMUPA)', institucion:'Centro de salud municipal (salud primaria)',
@@ -319,7 +375,7 @@ const SALAS = [
     destacados:['Sistema SHX con amplificador vibroacústico','Rincón Luminea','Piscina de bolas vibroacústica','Ducha Luminea','Sensory Step'],
     elementos:['Sistema SHX con amplificador vibroacústico','Rincón Luminea (tubo de burbujas, fibra óptica y espejo)','Línea LED de techo','Puff vibroacústico','Piscina de bolas vibroacústica','Sensory Step','Sensory Cube','Control por proximidad','Kit de voz','Proyector de estrellas','Ducha Luminea','Foco y kit UV','Ventilador','Botonera de 6 botones','Conmutador de gran superficie'],
     nota:'Edificio modular en el patio del Liceo María Behety, Arturo Prat 1875, Punta Arenas.',
-    fotos:[{src:'fotos/centrocomunalsur-1.jpg', ref:true}] }
+    fotos:[{src:'fotos/centrocomunalsur-2.jpg', render:true},{src:'fotos/centrocomunalsur-3.jpg', render:true},{src:'fotos/centrocomunalsur-1.jpg', ref:true}] }
 ];
 
 /* ===================== MAPA (silueta simplificada) ===================== */
@@ -428,7 +484,70 @@ function datosCortos(s) {
   if (s.destacados.length) d.push([ICON.est, s.destacados.slice(0, 3).join(' · ')]);
   return d.map(([i, t]) => '<li>' + i + '<span>' + esc(t) + '</span></li>').join('');
 }
-function pieFoto(f, s) { return f.ref ? 'Foto referencial' : esc(s.nombre); }
+function pieFoto(f, s) {
+  if (f.ref) return 'Foto referencial';
+  if (f.render) return 'Render del proyecto (diseño de la sala, no es una foto)';
+  if (f.video) return esc(s.nombre) + ' · imagen del video de la sala';
+  return esc(s.nombre);
+}
+
+/* ---------- imagen de cada elemento (fotos referenciales del catálogo) ---------- */
+const CAT = '../SalasMultisensoriales_Recortadas/';
+const FOTO_ELEMENTO = [
+  [/armario/i, 'armario-shx-compact.jpg'],
+  [/proximity|control por proximidad/i, 'shx-proximity.jpg'],
+  [/kit de voz/i, 'kit-voz-shx.jpg'],
+  [/sistema shx|shx device|shx compact/i, 'shx-compact.jpg'],
+  [/rinc[oó]n luminea/i, 'rincon-luminea.jpg'],
+  [/l[ií]nea led/i, 'linea-led-luminea-techo.jpg'],
+  [/piscina/i, 'piscina-luminea-vibroacustica.jpg'],
+  [/puff (y coj[ií]n )?(transformable )?vibroac|puff transformable/i, 'puff-transformable-vibroacustico-2.jpg'],
+  [/coj[ií]n vibroac/i, 'cojin-vibroacustico.jpg'],
+  [/button 6|botonera de 6/i, 'button-6-2.jpg'],
+  [/button 1/i, 'button-1.jpg'],
+  [/sensory cube/i, 'sensory-cube-grande-2.jpg'],
+  [/proyector (espacial )?de estrellas/i, 'proyector-de-estrellas-shx.jpg'],
+  [/focos? (de luz )?uv|foco y kit uv/i, 'foco-de-luz-uv-led.jpg'],
+  [/material (uv|ultravioleta)/i, 'kit-material-uv.jpg'],
+  [/ventilador/i, 'ventilador-shx.jpg'],
+  [/bola de espejos/i, 'kit-de-bola-de-espejos-mediana.jpg'],
+  [/espejos? (rectos? )?grandes?|espejo grande/i, 'espejo-grande-recto.jpg'],
+  [/kit de (iniciaci[oó]n de )?aromaterapia|^aromaterapia$/i, 'kit-de-iniciacion-de-aromaterapia-4.jpg'],
+  [/difusor/i, 'difusor-de-aromaterapia.jpg'],
+  [/tubo luminea|tubos? de burbujas/i, 'tubo-de-burbujas-luminea.jpg'],
+  [/sensory go/i, 'sensory-go-shx-4.jpg'],
+  [/ducha luminea/i, 'ducha-luminea.jpg'],
+  [/sensory feet/i, 'sensory-feet.jpg'],
+  [/sensory step/i, 'sensory-step.jpg'],
+  [/cama de agua/i, 'cama-de-agua-vibroacustica.jpg']
+];
+const fotoElemento = n => { const r = FOTO_ELEMENTO.find(([re]) => re.test(n)); return r ? CAT + r[1] : ''; };
+
+/* ---------- videos ----------
+   videos de la sala: campo «videos» de cada sala (solo videos grabados en ESA sala).
+   videos de producto: se agregan si la sala tiene ese producto; se rotulan como video del producto. */
+const VIDEOS_PRODUCTO = [
+  [/proximity|control por proximidad/i, { tipo:'yt', id:'Q9uYpvsxzDU', titulo:'SHX Proximity' }],
+  [/sensory go/i, { tipo:'yt', id:'dLMqDZ2LXGw', titulo:'Sensory Go: cómo se usa' }],
+  [/rinc[oó]n luminea con tablet/i, { tipo:'yt', id:'___WPYNAI4c', titulo:'App Luminea (control por tablet)' }]
+];
+function videosProducto(s) {
+  const nombres = s.elementos.concat(s.destacados);
+  return VIDEOS_PRODUCTO.filter(([re]) => nombres.some(n => re.test(n))).map(v => v[1]);
+}
+const visor = document.getElementById('visor');
+function verVideo(v, titulo) {
+  let h;
+  if (v.tipo === 'yt') h = '<iframe class="ancho" src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Video"></iframe>';
+  else if (v.tipo === 'ig') h = '<iframe class="ig" src="https://www.instagram.com/p/' + v.id + '/embed/" allowfullscreen title="Video"></iframe>';
+  else if (v.tipo === 'drive') h = '<iframe class="alto" src="https://drive.google.com/file/d/' + v.id + '/preview" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe>';
+  else h = '<video class="alto" src="' + v.src + '" controls autoplay playsinline></video>';
+  visor.innerHTML = '<div class="v-caja"><button class="v-cerrar" type="button" aria-label="Cerrar video">' + ICON.x + '</button>' + h + '<div class="v-tit">' + esc(titulo) + '</div></div>';
+  visor.querySelector('.v-cerrar').onclick = cerrarVideo;
+  visor.classList.add('ver');
+}
+function cerrarVideo() { visor.classList.remove('ver'); visor.innerHTML = ''; }
+visor.addEventListener('click', e => { if (e.target === visor) cerrarVideo(); });
 function mostrarTarjeta(s) {
   clearTimeout(timerCerrar); clearTimeout(timerAbrir);
   marcar(s);
@@ -499,6 +618,27 @@ function armarLista() {
 }
 
 /* ---------- ficha completa ---------- */
+function videosDe(s) {
+  return (s.videos || []).map(v => Object.assign({ de:'sala', titulo:'Video de la sala · ' + s.nombre }, v))
+    .concat(videosProducto(s).map(v => Object.assign({ de:'producto' }, v, { titulo:'Video del producto: ' + v.titulo })));
+}
+function botonesVideo(s) {
+  const vs = videosDe(s);
+  const b = vs.map((v, k) => v.de === 'sala'
+    ? '<button class="vbtn" type="button" data-v="' + k + '">' + ICON.play + 'Ver video de la sala</button>'
+    : '<button class="vbtn prod" type="button" data-v="' + k + '">' + ICON.play + '<span>' + esc(v.titulo) + '</span></button>');
+  b.push('<a class="vbtn todos" href="../nuestros-videos/">' + ICON.play + 'Ver ' + (vs.some(v => v.de === 'sala') ? 'todos ' : '') + 'nuestros videos</a>');
+  return '<div class="f-videos">' + b.join('') + '</div>';
+}
+function bloqueElementos(s) {
+  const lista = s.elementos.length ? s.elementos : s.destacados;
+  if (!lista.length) return '';
+  const con = [], sin = [];
+  lista.forEach(n => { const f = fotoElemento(n); (f ? con : sin).push([n, f]); });
+  return '<h3 class="f-sec">' + (s.elementos.length ? 'Elementos de la sala' : 'Elementos destacados') + (con.length ? '<small>Imágenes referenciales de cada elemento</small>' : '') + '</h3>' +
+    (con.length ? '<ul class="prods">' + con.map(([n, f]) => '<li class="elem"><img src="' + f + '" alt="" loading="lazy"><span>' + esc(n) + '</span></li>').join('') + '</ul>' : '') +
+    (sin.length ? '<ul class="chips' + (con.length ? ' resto' : '') + '">' + sin.map(([n]) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '');
+}
 let fichaActual = null;
 function abrirFicha(s) {
   cerrarTarjeta();
@@ -519,23 +659,34 @@ function abrirFicha(s) {
       '<span class="t-tipo" style="color:' + tp.color + '"><i></i>' + tp.nombre + '</span>' + tagEstado(s) +
       '<h2>' + esc(s.nombre) + '</h2>' +
       '<div class="f-lugar">' + ICON.pin + esc(s.comuna + ', ' + s.region) + '</div>' +
-      '<div class="galeria"><figure class="g-grande"><img id="g-img"' + (s.fotos[0].entera ? ' class="entera"' : '') + ' src="' + s.fotos[0].src + '" alt=""><figcaption id="g-pie">' + pieFoto(s.fotos[0], s) + '</figcaption></figure>' +
-      (s.fotos.length > 1 ? '<div class="g-minis">' + s.fotos.map((f, k) => '<button type="button" data-k="' + k + '"' + (k ? '' : ' class="sel"') + '><img src="' + f.src + '" alt="" loading="lazy"></button>').join('') + '</div>' : '') +
+      '<div class="galeria"><div class="g-marco"><img id="g-img" src="' + s.fotos[0].src + '" alt="">' +
+      (s.fotos.length > 1 ? '<button class="g-flecha izq" type="button" data-d="-1" aria-label="Foto anterior">' + ICON.izq + '</button><button class="g-flecha der" type="button" data-d="1" aria-label="Foto siguiente">' + ICON.der + '</button><span class="g-cuenta" id="g-cuenta">1 / ' + s.fotos.length + '</span>' : '') +
+      '</div><div class="g-pie" id="g-pie">' + pieFoto(s.fotos[0], s) + '</div>' +
+      (s.fotos.length > 1 ? '<div class="g-minis">' + s.fotos.map((f, k) => '<button type="button" data-k="' + k + '"' + (k ? '' : ' class="sel"') + ' aria-label="Foto ' + (k + 1) + '"><img src="' + f.src + '" alt="" loading="lazy"></button>').join('') + '</div>' : '') +
       '</div>' +
+      botonesVideo(s) +
       '<div class="f-datos">' + datos.map(([ic, k, v]) => '<div class="dato">' + ic + '<div><small>' + k + '</small><span>' + esc(v) + '</span></div></div>').join('') + '</div>' +
       (s.nota ? '<p class="nota">' + esc(s.nota) + '</p>' : '') +
-      (s.elementos.length ? '<h3 class="f-sec">Elementos de la sala</h3><ul class="chips">' + s.elementos.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>'
-        : (s.destacados.length ? '<h3 class="f-sec">Elementos destacados</h3><ul class="chips">' + s.destacados.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>' : '')) +
-      (s.video ? '<a class="video" href="' + s.video.url + '" target="_blank" rel="noopener">' + ICON.play + esc(s.video.texto) + '</a>' : '') +
+      bloqueElementos(s) +
     '</div>';
   ficha.querySelector('.f-atras').onclick = cerrarFicha;
-  if (SOLO) { const b = ficha.querySelector('.f-atras'); b.lastChild.textContent = 'Ver todas las salas en el mapa'; b.onclick = () => { location.href = './'; }; }
+  if (SOLO) { const b = ficha.querySelector('.f-atras'); b.lastChild.textContent = 'Ver todas las salas en el mapa'; b.onclick = () => { location.href = location.pathname; }; }
   ficha.querySelectorAll('.f-pasos button').forEach(b => b.onclick = () => abrirFicha(visibles[(i + Number(b.dataset.p) + visibles.length) % visibles.length]));
-  ficha.querySelectorAll('.g-minis button').forEach(b => b.onclick = () => {
-    const f = s.fotos[Number(b.dataset.k)];
-    document.getElementById('g-img').src = f.src; document.getElementById('g-pie').innerHTML = pieFoto(f, s);
-    ficha.querySelectorAll('.g-minis button').forEach(x => x.classList.toggle('sel', x === b));
-  });
+  let actualFoto = 0;
+  const img = document.getElementById('g-img');
+  const ajustar = () => { const f = s.fotos[actualFoto]; img.classList.toggle('entera', !!(f.entera || f.render || img.naturalHeight > img.naturalWidth)); };
+  img.onload = ajustar; if (img.complete && img.naturalWidth) ajustar();
+  const irFoto = k => {
+    actualFoto = (k + s.fotos.length) % s.fotos.length;
+    const f = s.fotos[actualFoto];
+    img.src = f.src; document.getElementById('g-pie').innerHTML = pieFoto(f, s);
+    const c = document.getElementById('g-cuenta'); if (c) c.textContent = (actualFoto + 1) + ' / ' + s.fotos.length;
+    ficha.querySelectorAll('.g-minis button').forEach((x, j) => x.classList.toggle('sel', j === actualFoto));
+  };
+  ficha.querySelectorAll('.g-minis button').forEach(b => b.onclick = () => irFoto(Number(b.dataset.k)));
+  ficha.querySelectorAll('.g-flecha').forEach(b => b.onclick = () => irFoto(actualFoto + Number(b.dataset.d)));
+  ficha.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = b._v; verVideo(v, v.titulo); });
+  const vs = videosDe(s); ficha.querySelectorAll('[data-v]').forEach(b => b._v = vs[Number(b.dataset.v)]);
   lista.style.display = 'none'; ficha.classList.add('ver');
   if (!esTactil()) { const top = ficha.getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top, behavior:'smooth' }); }
   else ficha.scrollTop = 0;
@@ -543,7 +694,7 @@ function abrirFicha(s) {
 const SOLO = new URLSearchParams(location.search).has('solo');
 if (SOLO) document.body.classList.add('solo');
 function cerrarFicha() { fichaActual = null; marcar(null); ficha.classList.remove('ver'); lista.style.display = ''; }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarTarjeta(); if (fichaActual) cerrarFicha(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (visor.classList.contains('ver')) { cerrarVideo(); return; } cerrarTarjeta(); if (fichaActual && !SOLO) cerrarFicha(); } });
 
 /* ---------- Volver al documento ---------- */
 document.getElementById('volver').addEventListener('click', function () {
