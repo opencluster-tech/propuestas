@@ -142,6 +142,15 @@ body.solo .cab,body.solo .mapa,body.solo .lista,body.solo .aviso{display:none!im
 .vbtn svg{width:20px;height:20px;flex:none}
 .vbtn.prod{background:#fff;color:var(--navy);border:1.5px solid var(--sky)}
 .vbtn.todos{background:var(--wash);color:var(--navy);border:1.5px solid var(--line)}
+.v-dest{display:flex;width:100%;margin:14px 0 4px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;background:linear-gradient(120deg,#001A60,#0B2A7E);color:#fff;box-shadow:0 8px 24px rgba(0,26,96,.22)}
+.vd-img{position:relative;flex:0 0 36%;min-height:190px}.vd-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vd-img i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--sky);display:grid;place-items:center;box-shadow:0 0 0 7px rgba(255,255,255,.25)}.vd-img i svg{width:30px;height:30px}
+.vd-txt{flex:1;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:7px;font:500 14px/1.5 Manrope,sans-serif}
+.vd-txt small{font:700 11.5px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7FD6FF}.vd-txt b{font:800 19px/1.25 Montserrat,sans-serif}
+.vd-txt em{display:inline-flex;align-items:center;gap:6px;font:700 13.5px Montserrat,sans-serif;color:#7FD6FF}.vd-txt em svg{width:18px;height:18px}
+@media(max-width:560px){.v-dest{flex-direction:column}.vd-img{flex:none;height:190px}}
+.derechos{text-align:center;color:#5b6785;font:500 12.5px/1.5 Manrope,sans-serif;padding:18px 16px 26px;margin:0}
+img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .vbtn small{font:600 11.5px Manrope,sans-serif;opacity:.85}
 
 /* elementos con imagen */
@@ -221,6 +230,7 @@ body.solo .ficha{box-shadow:0 14px 40px rgba(0,26,96,.12)}
     <article class="ficha" id="ficha" aria-live="polite"></article>
   </section>
 </main>
+<p class="derechos">Imágenes y videos de nuestras salas: propiedad de OpenCluster Tech. Prohibida su reproducción, edición o uso sin autorización.</p>
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Video"></div>
 
 <script>
@@ -269,14 +279,14 @@ const SALAS = [
     cuando:'Septiembre de 2026', publico:'', profesionales:'',
     destacados:['Proyección interactiva SHX con kit de voz','Rincón Luminea','Piscina vibroacústica Luminea','Puff y cojín vibroacústicos','Cubo sensorial','Proyector de estrellas','Luz ultravioleta y material UV'],
     elementos:['Sistema SHX Compact','SHX Proximity','Kit de voz SHX','Rincón Luminea','Línea LED Luminea para techo','Piscina vibroacústica Luminea','Puff transformable vibroacústico','Cojín vibroacústico','Amplificador vibroacústico','Botonera Button 1','Botonera Button 6','Cubo sensorial','Proyector de estrellas SHX','Focos de luz UV LED SHX','Kit de material UV','Ventilador SHX','2 espejos rectos grandes','Kit de aromaterapia','Difusor de aromaterapia','Instalación, transporte y capacitación'],
-    fotos:[{src:'fotos/rayito-1.jpg'},{src:'fotos/rayito-2.jpg'},{src:'fotos/rayito-3.jpg'},{src:'fotos/rayito-4.jpg'},{src:'fotos/rayito-5.jpg'},{src:'fotos/rayito-6.jpg'},{src:'fotos/rayito-7.jpg'},{src:'fotos/rayito-8.jpg'},{src:'fotos/rayito-9.jpg'},{src:'fotos/rayito-10.jpg'},{src:'fotos/rayito-11.jpg'}] },
+    fotos:[{src:'fotos/rayito-1.jpg'},{src:'fotos/rayito-2.jpg'},{src:'fotos/rayito-3.jpg'},{src:'fotos/rayito-4.jpg'},{src:'fotos/rayito-6.jpg'},{src:'fotos/rayito-8.jpg'}] },
 
   { id:'freirina', confirmado:true, estado:'Próxima apertura',
     nombre:'Oficina de Discapacidad · I. Municipalidad de Freirina', institucion:'Oficina municipal de discapacidad',
     comuna:'Freirina', region:'Región de Atacama', lat:-28.5066, lon:-71.0752, tipo:'calma',
     cuando:'', publico:'', profesionales:'',
-    destacados:['Rincón Luminea con tablet','Puff','Kit vibroacústico','Cojín vibroacústico'],
-    elementos:['Rincón Luminea con tablet','Puff','Kit vibroacústico','Cojín vibroacústico'],
+    destacados:['Rincón Luminea con tablet','Puff y cojín vibroacústicos','Kit vibroacústico','Botonera Button 1'],
+    elementos:['Rincón Luminea con tablet','Puff transformable vibroacústico','Cojín vibroacústico','Kit vibroacústico','Botonera Button 1'],
     fotos:[{src:'../SalasMultisensoriales_Recortadas/rincon-luminea.jpg', ref:true},{src:'fotos/freirina-1.jpg', ref:true}] },
 
   { id:'robertodelrio', confirmado:true, nombre:'Hospital de Niños Dr. Roberto del Río · Unidad URACI', institucion:'Hospital pediátrico',
@@ -368,14 +378,15 @@ const SALAS = [
     videos:[{tipo:'mp4', src:'../videos/cesfam-thomas-fenton.mp4'}],
     fotos:[{src:'fotos/fenton-2.jpg', video:true},{src:'fotos/fenton-3.jpg', video:true},{src:'fotos/fenton-4.jpg', video:true},{src:'fotos/fenton-5.jpg', video:true},{src:'fotos/fenton-1.jpg', ref:true}] },
 
-  { id:'centrocomunalsur', confirmado:true, estado:'En instalación',
+  { id:'centrocomunalsur', confirmado:true,
     nombre:'Centro Comunal Sur · Corporación Municipal de Punta Arenas (CORMUPA)', institucion:'Centro de salud municipal (salud primaria)',
     comuna:'Punta Arenas', region:'Región de Magallanes', lat:-53.16563, lon:-70.92879, tipo:'multi', abrir:[46,-14],
     cuando:'Diciembre de 2026', publico:'', profesionales:'', origen:'Licitación pública 1237328-69-LE26',
     destacados:['Sistema SHX con amplificador vibroacústico','Rincón Luminea','Piscina de bolas vibroacústica','Ducha Luminea','Sensory Step'],
     elementos:['Sistema SHX con amplificador vibroacústico','Rincón Luminea (tubo de burbujas, fibra óptica y espejo)','Línea LED de techo','Puff vibroacústico','Piscina de bolas vibroacústica','Sensory Step','Sensory Cube','Control por proximidad','Kit de voz','Proyector de estrellas','Ducha Luminea','Foco y kit UV','Ventilador','Botonera de 6 botones','Conmutador de gran superficie'],
     nota:'Edificio modular en el patio del Liceo María Behety, Arturo Prat 1875, Punta Arenas.',
-    fotos:[{src:'fotos/centrocomunalsur-2.jpg', render:true},{src:'fotos/centrocomunalsur-3.jpg', render:true},{src:'fotos/centrocomunalsur-1.jpg', ref:true}] }
+    videos:[{tipo:'mp4', src:'../videos/centro-comunal-sur-demostracion.mp4', destacado:{img:'fotos/centrocomunalsur-video.jpg', etiqueta:'Demostración real', titulo:'Así funciona la sala por dentro', texto:'El día de la capacitación en el Centro Comunal Sur mostramos cómo se usa: el tubo de burbujas, la fibra óptica, la ducha, la piscina y las proyecciones, conectados al sistema SHX.', duracion:'6 min'}},{tipo:'mp4', src:'../videos/centro-comunal-sur-recorrido.mp4', boton:'Recorrido por la sala'},{tipo:'mp4', src:'../videos/centro-comunal-sur-tubo-de-burbujas.mp4', boton:'Video de la sala: Tubo de burbujas'},{tipo:'mp4', src:'../videos/centro-comunal-sur-ducha-y-piscina.mp4', boton:'Video de la sala: Ducha Luminea y piscina'},{tipo:'mp4', src:'../videos/centro-comunal-sur-proyeccion-y-estrellas.mp4', boton:'Video de la sala: Proyección y estrellas'},{tipo:'mp4', src:'../videos/centro-comunal-sur-sensory-step.mp4', boton:'Video de la sala: Sensory Step'},{tipo:'mp4', src:'../videos/centro-comunal-sur-sensory-cube.mp4', boton:'Video de la sala: Sensory Cube'}],
+    fotos:[{src:'fotos/centrocomunalsur-7.jpg'},{src:'fotos/centrocomunalsur-4.jpg'},{src:'fotos/centrocomunalsur-5.jpg'},{src:'fotos/centrocomunalsur-6.jpg'},{src:'fotos/centrocomunalsur-8.jpg'},{src:'fotos/centrocomunalsur-9.jpg'},{src:'fotos/centrocomunalsur-10.jpg'},{src:'fotos/centrocomunalsur-11.jpg'},{src:'fotos/centrocomunalsur-12.jpg'},{src:'fotos/centrocomunalsur-13.jpg'},{src:'fotos/centrocomunalsur-14.jpg'}] }
 ];
 
 /* ===================== MAPA (silueta simplificada) ===================== */
@@ -504,7 +515,8 @@ const FOTO_ELEMENTO = [
   [/puff (y coj[ií]n )?(transformable )?vibroac|puff transformable/i, 'puff-transformable-vibroacustico-2.jpg'],
   [/coj[ií]n vibroac/i, 'cojin-vibroacustico.jpg'],
   [/button 6|botonera de 6/i, 'button-6-2.jpg'],
-  [/button 1/i, 'button-1.jpg'],
+  [/button 1/i, 'button-1-2.jpg'],
+  [/^kit vibroac/i, 'kit-vibroacustico-bluetooth.jpg'],
   [/sensory cube/i, 'sensory-cube-grande-2.jpg'],
   [/proyector (espacial )?de estrellas/i, 'proyector-de-estrellas-shx.jpg'],
   [/focos? (de luz )?uv|foco y kit uv/i, 'foco-de-luz-uv-led.jpg'],
@@ -535,13 +547,14 @@ function videosProducto(s) {
   const nombres = s.elementos.concat(s.destacados);
   return VIDEOS_PRODUCTO.filter(([re]) => nombres.some(n => re.test(n))).map(v => v[1]);
 }
+['contextmenu', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest('img,video')) e.preventDefault(); }));
 const visor = document.getElementById('visor');
 function verVideo(v, titulo) {
   let h;
   if (v.tipo === 'yt') h = '<iframe class="ancho" src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Video"></iframe>';
   else if (v.tipo === 'ig') h = '<iframe class="ig" src="https://www.instagram.com/p/' + v.id + '/embed/" allowfullscreen title="Video"></iframe>';
   else if (v.tipo === 'drive') h = '<iframe class="alto" src="https://drive.google.com/file/d/' + v.id + '/preview" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe>';
-  else h = '<video class="alto" src="' + v.src + '" controls autoplay playsinline></video>';
+  else h = '<video class="alto" src="' + v.src + '" controls controlsList="nodownload" disablePictureInPicture autoplay playsinline></video>';
   visor.innerHTML = '<div class="v-caja"><button class="v-cerrar" type="button" aria-label="Cerrar video">' + ICON.x + '</button>' + h + '<div class="v-tit">' + esc(titulo) + '</div></div>';
   visor.querySelector('.v-cerrar').onclick = cerrarVideo;
   visor.classList.add('ver');
@@ -624,11 +637,12 @@ function videosDe(s) {
 }
 function botonesVideo(s) {
   const vs = videosDe(s);
-  const b = vs.map((v, k) => v.de === 'sala'
-    ? '<button class="vbtn" type="button" data-v="' + k + '">' + ICON.play + 'Ver video de la sala</button>'
+  const dest = vs.map((v, k) => v.destacado ? '<button class="v-dest" type="button" data-v="' + k + '"><span class="vd-img"><img src="' + v.destacado.img + '" alt=""><i>' + ICON.play + '</i></span><span class="vd-txt"><small>' + esc(v.destacado.etiqueta) + '</small><b>' + esc(v.destacado.titulo) + '</b><span>' + esc(v.destacado.texto) + '</span><em>' + ICON.play + 'Ver el video · ' + esc(v.destacado.duracion) + '</em></span></button>' : '').join('');
+  const b = vs.map((v, k) => v.destacado ? '' : v.de === 'sala'
+    ? '<button class="vbtn" type="button" data-v="' + k + '">' + ICON.play + esc(v.boton || 'Ver video de la sala') + '</button>'
     : '<button class="vbtn prod" type="button" data-v="' + k + '">' + ICON.play + '<span>' + esc(v.titulo) + '</span></button>');
   b.push('<a class="vbtn todos" href="../nuestros-videos/">' + ICON.play + 'Ver ' + (vs.some(v => v.de === 'sala') ? 'todos ' : '') + 'nuestros videos</a>');
-  return '<div class="f-videos">' + b.join('') + '</div>';
+  return dest + '<div class="f-videos">' + b.join('') + '</div>';
 }
 function bloqueElementos(s) {
   const lista = s.elementos.length ? s.elementos : s.destacados;
